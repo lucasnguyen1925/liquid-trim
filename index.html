@@ -5,87 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LiquidTrim — Replace Replo, PageFly &amp; Rebuy Bloat With Native Shopify OS 2.0 .liquid</title>
   <meta name="description" content="Cut $59-$199/mo in Shopify page-builder and upsell app bloat. Get clean, scoped OS 2.0 .liquid sections editable inside Shopify Theme Customizer. 48h async preview, zero password required." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532D'/%3E%3Cpath d='M9 9v14h7M17 11h6M20 11v12' stroke='%23FAF9F6' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A0A0A'/%3E%3Cpath d='M8.5 9v14h6.5M17 10.5h6.5M20.25 10.5V23' stroke='%23FFFFFF' stroke-width='2.4' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --paper: #F2EFE9;
-      --surface: #FFFFFF;
-      --ink: #18181B;
-      --muted: #52525B;
-      --line: #E4E2DC;
-      --brand: #14532D;
-      --brand-soft: #ECFDF5;
-      --warn: #991B1B;
-      --warn-soft: #FEF2F2;
+      --bg: #FFFFFF;
+      --surface: #F6F7F8;
+      --ink: #0A0A0A;
+      --muted: #555B65;
+      --line: #E6E8EC;
+      --line-strong: #CFD4DC;
+      --ok: #0E7A4B;
+      --bloat: #B42318;
+      --bloat-soft: rgba(180, 35, 24, 0.56);
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.55;
+      text-rendering: optimizeLegibility;
       overflow-x: clip;
     }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 20px 72px;
+    img { max-width: 100%; height: auto; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
     }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-    .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+    a { color: inherit; }
 
-    /* Topbar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      background: var(--brand);
-      color: #FAF9F6;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 14px;
     }
-    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
-    .brand-tag { font-size: 12px; color: var(--muted); display: block; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--brand);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 5px 10px;
-      max-width: 100%;
+
+    /* Focus states */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* Buttons */
@@ -94,155 +83,103 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
-      border-radius: 6px;
-      border: 1px solid var(--brand);
-      background: var(--brand);
-      color: #FAF9F6;
-      font-weight: 600;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--sans);
       font-size: 14px;
-      font-family: inherit;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       text-decoration: none;
       cursor: pointer;
-      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn:focus-visible, .tab-btn:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
+    .btn:hover {
+      background: #24262B;
+      border-color: #24262B;
     }
     .btn-outline {
-      background: var(--surface);
+      background: var(--bg);
       color: var(--ink);
-      border-color: var(--line);
+      border-color: var(--line-strong);
     }
-    .btn-outline:hover { border-color: var(--brand); color: var(--brand); opacity: 1; }
-    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
-
-    /* Personalized Audit Banner */
-    .audit-banner {
+    .btn-outline:hover {
       background: var(--surface);
-      border: 1.5px solid var(--brand);
-      border-radius: 10px;
-      padding: 20px 22px;
-      margin-bottom: 28px;
+      border-color: var(--ink);
     }
-    .audit-banner-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .audit-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--brand);
-    }
-    .audit-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .stat-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 12px 14px;
-    }
-    .stat-card.is-warn { background: var(--warn-soft); border-color: #FECACA; }
-    .stat-card.is-good { background: var(--brand-soft); border-color: #BBF7D0; }
-    .stat-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-v { font-size: 19px; font-weight: 700; margin-top: 4px; color: var(--ink); }
-    .stat-card.is-warn .stat-v { color: var(--warn); }
-    .stat-card.is-good .stat-v { color: var(--brand); }
-    .stat-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .audit-foot {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 32px;
-      align-items: start;
-      margin-bottom: 48px;
-    }
-    .hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(34px, 4.8vw, 54px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-    }
-    .hero p.lead {
-      margin: 0 0 22px;
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 56ch;
-    }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .hero-proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Calculator Card */
-    .calc-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .calc-card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
-    .calc-card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
-    .app-list { display: grid; gap: 8px; margin-bottom: 16px; }
-    .app-opt {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--bg);
-      cursor: pointer;
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 14px;
       font-size: 13px;
     }
-    .app-opt:has(input:checked) {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-    }
-    .app-opt-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-    .app-opt-meta { font-size: 12px; color: var(--muted); text-align: right; }
-    .calc-result {
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .calc-num { font-size: 20px; font-weight: 700; color: var(--brand); }
-    .calc-lbl { font-size: 11.5px; color: var(--muted); }
 
-    /* Section Headings */
-    .sec { margin-bottom: 52px; }
-    .sec-head {
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .nav-meta {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Audit Banner (?store= report strip) */
+    .audit-banner {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .audit-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -250,755 +187,1688 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .sec-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; }
-    .sec-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
-
-    /* Compare Table (Desktop table + Mobile stacked cards, zero overflow) */
-    .table-wrap {
-      background: var(--surface);
+    .audit-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .audit-tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 5px 10px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 4px;
       overflow: hidden;
     }
-    .compare-table { width: 100%; border-collapse: collapse; }
-    .compare-table th, .compare-table td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      font-size: 13.5px;
-      vertical-align: top;
+    .audit-cell {
+      background: var(--bg);
+      padding: 16px 18px;
+      min-width: 0;
     }
-    .compare-table th {
-      background: var(--paper);
-      font-size: 12px;
+    .audit-k {
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
-    .compare-table tbody tr:last-child td { border-bottom: 0; }
-    .col-good { background: #F5FBF7; color: var(--brand); font-weight: 600; }
-    .col-bad { color: var(--warn); }
+    .audit-v {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .audit-v.is-bloat { color: var(--bloat); }
+    .audit-v.is-ok { color: var(--ok); }
+    .audit-s {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .audit-foot {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
-    /* Showcase */
-    .showcase-shell {
+    /* Band Layout Rhythm */
+    .band {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .band-surface {
+      background: var(--surface);
+    }
+    .band-hero {
+      padding: 80px 0 88px;
+    }
+    .sec-head {
+      max-width: 68ch;
+      margin-bottom: 40px;
+    }
+    .sec-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .sec-head p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .hero-copy { min-width: 0; }
+    .hero-copy h1 {
+      margin: 0 0 20px;
+      font-size: clamp(36px, 4.6vw, 56px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+    .hero-ext {
+      font-size: 0.88em;
+      font-weight: 500;
+      color: var(--ok);
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ROI Calculator (calm secondary engineering utility) */
+    .calc-panel {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 6px;
+      padding: 24px;
+      min-width: 0;
+    }
+    .calc-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .calc-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .app-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .app-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: background-color 0.12s ease;
+    }
+    .app-opt:hover {
+      background: rgba(10, 10, 10, 0.025);
+    }
+    .app-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .app-opt input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    .app-opt-meta {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .calc-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .calc-num {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+    .calc-num.is-bloat { color: var(--bloat); }
+    .calc-num.is-ok { color: var(--ok); }
+
+    /* 01 — Payload Waterfall Breakdown */
+    .waterfall {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 28px;
+    }
+    .wf-rows {
+      display: grid;
+      gap: 18px;
+    }
+    .wf-row {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 128px;
+      gap: 18px;
+      align-items: center;
+    }
+    .wf-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .wf-label small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .wf-track {
+      height: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 2px;
       overflow: hidden;
+      position: relative;
+    }
+    .wf-bar {
+      display: block;
+      height: 100%;
+    }
+    .wf-bar.is-bloat { background: var(--bloat); }
+    .wf-bar.is-bloat-mid { background: var(--bloat-soft); }
+    .wf-bar.is-native {
+      background: var(--ok);
+      min-width: 6px;
+    }
+    .wf-val {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .wf-val.is-bloat { color: var(--bloat); }
+    .wf-val.is-ok { color: var(--ok); }
+    .wf-delta {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ok);
+      margin-top: 2px;
+    }
+    .wf-scale {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 128px;
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .wf-ticks {
+      position: relative;
+      height: 16px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .wf-ticks span { position: absolute; top: 0; white-space: nowrap; }
+    .wf-ticks span:nth-child(2), .wf-ticks span:nth-child(3) { transform: translateX(-50%); }
+    #ab-payback { font-size: 20px; line-height: 1.3; }
+
+    .verify-list {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .verify-row {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      font-size: 14px;
+    }
+    .verify-key {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .verify-val {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+    .v-old { color: var(--muted); }
+    .v-arrow { color: var(--muted); font-size: 12px; }
+    .v-new { color: var(--ink); font-weight: 500; }
+    .v-ok { color: var(--ok); font-weight: 600; }
+    .wf-footnote {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 02 — Showcase */
+    .showcase-shell {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 100%;
     }
     .tab-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--paper);
+      gap: 12px 20px;
+      padding: 0 20px;
       border-bottom: 1px solid var(--line);
+      background: var(--bg);
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+    }
     .tab-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 7px 12px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      font-family: inherit;
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 15px 0 13px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
       cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
     }
+    .tab-btn:hover { color: var(--ink); }
     .tab-btn.is-active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #FAF9F6;
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
     }
-    .view-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
-    .showcase-body { padding: 24px; }
-    .code-box {
-      background: #18181B;
-      color: #E4E4E7;
-      border-radius: 8px;
-      padding: 16px;
-      overflow-x: auto;
+    .tab-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 3px;
+      margin: 8px 0;
+    }
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-family: var(--mono);
       font-size: 12px;
-      line-height: 1.55;
-      max-height: 440px;
-      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .showcase-body {
+      padding: 28px;
+      min-width: 0;
     }
 
-    /* Live Mini Previews inside Showcase */
-    .prev-hero {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
-      align-items: center;
-      background: #FAF9F6;
+    /* Storefront Mockup inside Showcase */
+    .store-mock {
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 24px;
-    }
-    .prev-hero h3 { margin: 6px 0 10px; font-size: 26px; line-height: 1.12; }
-    .prev-hero p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-    .prev-visual {
-      background: #F4F1EA;
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 4px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
-      position: relative;
+      background: var(--bg);
+    }
+    .store-nav {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
     }
-    .prev-visual svg { width: 100%; height: 100%; display: block; }
-    .prev-visual-tag {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.94);
+    .store-logo {
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 11.5px;
+    }
+    .store-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+    }
+    .store-cart {
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    .prev-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+      padding: 32px 28px;
+    }
+    .prev-hero h3 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .prev-hero p {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .prev-hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .prev-hero-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .prev-trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .prev-trust strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .prev-trust span { color: var(--muted); }
+
+    .prev-media-col { min-width: 0; }
+    .prev-media {
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 5px 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .prev-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prev-media-cap {
+      margin-top: 8px;
       font-size: 11px;
-      color: var(--brand);
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .prev-trust {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
+
+    /* Live FBT Mockup */
+    .prev-fbt-wrap {
+      padding: 24px 28px;
+    }
+    .prev-fbt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 18px;
+    }
+    .prev-fbt-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .prev-fbt-meta {
+      font-size: 11.5px;
+      color: var(--muted);
     }
     .prev-fbt-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin: 14px 0;
+      gap: 16px;
+      margin-bottom: 20px;
     }
     .prev-fbt-card {
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 12px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
       cursor: pointer;
       background: var(--bg);
+      transition: border-color 0.12s ease;
     }
-    .prev-fbt-card:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
-
-    /* Protocol & Pricing */
-    .steps-grid, .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .card {
+    .prev-fbt-card:hover { border-color: var(--line-strong); }
+    .prev-fbt-card:has(input:checked) { border-color: var(--ink); }
+    .prev-fbt-thumb {
+      aspect-ratio: 4 / 3;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 20px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .prev-fbt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prev-fbt-info {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .card.is-featured { border: 2px solid var(--brand); }
-    .step-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand);
-      margin-bottom: 8px;
+    .prev-fbt-info input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--ink);
+      cursor: pointer;
     }
-    .card h3 { margin: 0 0 8px; font-size: 17px; }
-    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
-    .price-amount { font-size: 32px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.02em; }
-    .price-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .feat-list {
-      margin: 0 0 18px;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      font-size: 13px;
+    .prev-fbt-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
     }
-    .feat-list li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
-
-    /* Proof & Install Safety Strip */
-    .proof-strip {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px 20px;
+    .prev-fbt-price {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .prev-fbt-foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
     }
-    .proof-strip p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 72ch; }
+    .prev-fbt-total {
+      font-size: 14px;
+    }
+    .prev-fbt-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-    /* Async Contact Hub */
-    .contact-hub {
+    /* Live Comparison Matrix Mockup */
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cmp-table th,
+    .cmp-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    .cmp-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .cmp-table tbody tr:last-child td { border-bottom: 0; }
+    .cmp-col-us {
       background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      padding: 24px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .cmp-table th.cmp-col-us { color: var(--ink); font-weight: 600; }
+    .cmp-yes { color: var(--ok); font-weight: 600; margin-left: 4px; }
+    .cmp-no { color: var(--muted); margin-left: 4px; }
+
+    /* Code Inspector */
+    .code-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .code-filename {
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .code-box {
+      background: #0A0A0A;
+      color: #E6E8EC;
+      border-radius: 4px;
+      padding: 18px 20px;
+      overflow: auto;
+      max-height: 520px;
+      max-width: 100%;
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre;
+    }
+    .showcase-caption {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 03 — Zero-Password 3-Step Sequence */
+    .steps-seq {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .step-col {
+      padding: 32px 28px 32px 0;
+      min-width: 0;
+    }
+    .step-col + .step-col {
+      padding-left: 28px;
+      border-left: 1px solid var(--line);
+    }
+    .step-col:last-child {
+      padding-right: 0;
+    }
+    .step-idx {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--muted);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .step-col h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .step-col p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .policy-band {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px 28px;
+    }
+    .policy-body {
+      flex: 1 1 540px;
+      min-width: 0;
+    }
+    .policy-body h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .policy-body p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 72ch;
+    }
+    .policy-details {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .policy-details summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 4px 0;
+    }
+    .policy-details ol {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .policy-details li strong { color: var(--ink); }
+
+    /* 04 — Pricing */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .price-col {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .price-col + .price-col {
+      border-left: 1px solid var(--line);
+    }
+    .price-col.is-featured {
+      box-shadow: inset 0 3px 0 0 var(--ink);
+      background: var(--bg);
+    }
+    .price-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .price-col.is-featured .price-kicker {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .price-col h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .price-amount {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 14px 0 6px;
+    }
+    .price-strike {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .price-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .feat-list {
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .feat-list li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .feat-list li::before {
+      content: "✓";
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .price-col .btn { width: 100%; }
+
+    /* 05 — Async Contact */
+    .contact-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 24px;
+      gap: 48px;
       align-items: start;
     }
-    .contact-hub h3 { margin: 0 0 6px; font-size: 28px; line-height: 1.1; }
-    .contact-hub p.sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
-    .field-grid { display: grid; gap: 12px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .contact-copy h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .contact-copy .sub {
+      margin: 0 0 24px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .field-grid { display: grid; gap: 16px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { min-width: 0; }
     .field label {
       display: block;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
-    .field input, .field select {
+    .field input,
+    .field select {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
       background: var(--bg);
       color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--ink);
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .copy-toast {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
     }
     .msg-preview {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 12px;
+      border-radius: 4px;
+      padding: 14px 16px;
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink);
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       margin: 0;
+      max-width: 100%;
     }
     .contact-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
-    .copy-toast { font-size: 12px; color: var(--brand); font-weight: 600; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .footer-inner a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid,
+      .prev-hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-col + .price-col {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
 
     @media (max-width: 860px) {
-      .hero, .prev-hero, .contact-hub { grid-template-columns: 1fr; }
-      .audit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps-grid, .price-grid, .prev-fbt-grid { grid-template-columns: 1fr; }
+      .audit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps-seq {
+        grid-template-columns: 1fr;
+      }
+      .step-col,
+      .step-col + .step-col {
+        padding: 24px 0;
+        border-left: 0;
+      }
+      .step-col + .step-col {
+        border-top: 1px solid var(--line);
+      }
+      .prev-fbt-grid {
+        grid-template-columns: 1fr;
+      }
+      .wf-row,
+      .wf-scale {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .wf-val { text-align: left; }
+      .wf-scale-spacer { display: none; }
+      .verify-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
     }
+
     @media (max-width: 680px) {
-      .compare-table thead { display: none; }
-      .compare-table, .compare-table tbody { display: block; width: 100%; }
-      .compare-table tr {
+      .cmp-table thead { display: none; }
+      .cmp-table,
+      .cmp-table tbody { display: block; width: 100%; }
+      .cmp-table tr {
         display: grid;
         grid-template-columns: 1fr;
         border-bottom: 1px solid var(--line);
-        padding: 12px 14px;
-        gap: 6px;
+        padding: 14px 16px;
+        gap: 8px;
       }
-      .compare-table tbody tr:last-child { border-bottom: 0; }
-      .compare-table td {
+      .cmp-table tbody tr:last-child { border-bottom: 0; }
+      .cmp-table td {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        padding: 6px 8px;
+        padding: 8px 10px;
         border-bottom: 0;
-        border-radius: 6px;
-        font-size: 13px;
+        border-radius: 4px;
+        font-size: 13.5px;
       }
-      .compare-table td::before {
+      .cmp-table td::before {
         content: attr(data-label);
-        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-family: var(--mono);
         font-size: 10.5px;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         color: var(--muted);
-        font-weight: 600;
+        font-weight: 500;
       }
-      .compare-table td[data-label="Metric"]::before,
-      .compare-table td[data-label="Check"]::before { display: none; }
-      .compare-table td[data-label="Metric"],
-      .compare-table td[data-label="Check"] { padding: 0 0 4px; font-size: 14px; }
-      .compare-table td.col-bad { background: var(--warn-soft); }
-      .compare-table td.col-good { background: var(--brand-soft); }
+      .cmp-table td[data-label="Check"]::before { display: none; }
+      .cmp-table td[data-label="Check"] { padding: 0 0 4px; font-size: 14.5px; }
     }
-    @media (max-width: 560px) {
-      .wrap { padding: 16px 14px 48px; }
-      .audit-grid, .field-row, .prev-trust { grid-template-columns: 1fr; }
-      .showcase-body { padding: 14px; }
-      .prev-hero { padding: 16px; }
-      .pill { white-space: normal; }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .band { padding: 56px 0; }
+      .band-hero { padding: 48px 0 56px; }
+      .nav-meta,
+      .store-links { display: none; }
+      .btn-sm { min-height: 44px; }
+      .seg-btn { min-height: 44px; }
+      .tab-bar { padding: 8px 16px 12px; }
+      .tabs { gap: 2px 16px; }
+      .tab-btn { min-height: 44px; padding: 10px 0; font-size: 13px; }
+      .audit-cell { padding: 14px 12px; }
+      .audit-v { font-size: 18px; }
+      .showcase-body { padding: 16px; }
+      .prev-hero,
+      .prev-fbt-wrap { padding: 20px 16px; }
+      .prev-trust,
+      .field-row { grid-template-columns: 1fr; }
+      .waterfall,
+      .policy-band,
+      .price-col { padding: 22px 18px; }
       .contact-actions .btn { width: 100%; }
+      .store-nav { padding: 12px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="container topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-mark mono">LT</span>
-        <div>
-          <span class="brand-name">LiquidTrim</span>
-          <span class="brand-tag">Native Shopify OS 2.0 .liquid Replacement</span>
-        </div>
+        <span class="brand-name">LiquidTrim</span>
       </a>
       <div class="nav-actions">
-        <span class="pill mono">48h Async · Zero Password Needed</span>
+        <span class="nav-meta mono">48H ASYNC · 0 PASSWORDS</span>
         <a class="btn btn-sm" id="top-cta" href="#contact" data-select-pkg="Free 2-Min Bloat Check ($0)">Request Free Bloat Check</a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Personalized Mini-Audit Banner (activates when ?store= is provided) -->
-    <section class="audit-banner" id="audit-banner" hidden>
-      <div class="audit-banner-head">
+  <!-- Personalized Mini-Audit Banner (activates when ?store= is provided) -->
+  <section class="audit-banner" id="audit-banner" hidden>
+    <div class="container">
+      <div class="audit-head">
         <div>
-          <div class="audit-label mono">Live Store Bloat Snapshot</div>
-          <h2 class="serif" style="margin:4px 0 0;font-size:28px;" id="ab-title">Store Snapshot</h2>
+          <div class="eyebrow" style="margin-bottom:4px;">Live Store Bloat Snapshot</div>
+          <h2 id="ab-title">Store Snapshot</h2>
         </div>
-        <span class="pill mono" id="ab-apps">Detected Apps</span>
+        <span class="audit-tag mono" id="ab-apps">Detected Apps</span>
       </div>
       <div class="audit-grid">
-        <div class="stat-card is-warn">
-          <div class="stat-k mono">Public HTML Payload</div>
-          <div class="stat-v mono" id="ab-kb">—</div>
-          <div class="stat-s" id="ab-scripts">—</div>
+        <div class="audit-cell">
+          <div class="audit-k mono">Public HTML Payload</div>
+          <div class="audit-v mono is-bloat" id="ab-kb">—</div>
+          <div class="audit-s" id="ab-scripts">—</div>
         </div>
-        <div class="stat-card is-warn">
-          <div class="stat-k mono">Est. App Subscription</div>
-          <div class="stat-v mono" id="ab-cost">—</div>
-          <div class="stat-s" id="ab-annual">—</div>
+        <div class="audit-cell">
+          <div class="audit-k mono">Est. App Subscription</div>
+          <div class="audit-v mono is-bloat" id="ab-cost">—</div>
+          <div class="audit-s" id="ab-annual">—</div>
         </div>
-        <div class="stat-card is-good">
-          <div class="stat-k mono">Native .liquid Output</div>
-          <div class="stat-v mono">&lt;10 KB</div>
-          <div class="stat-s">0 third-party builder scripts</div>
+        <div class="audit-cell">
+          <div class="audit-k mono">Native .liquid Output</div>
+          <div class="audit-v mono is-ok">&lt;10 KB</div>
+          <div class="audit-s">0 third-party builder scripts</div>
         </div>
-        <div class="stat-card is-good">
-          <div class="stat-k mono" id="ab-rec-label">Recommended Scope</div>
-          <div class="stat-v mono" id="ab-payback">—</div>
-          <div class="stat-s">$0/mo recurring forever</div>
+        <div class="audit-cell">
+          <div class="audit-k mono" id="ab-rec-label">Recommended Scope</div>
+          <div class="audit-v mono is-ok" id="ab-payback">—</div>
+          <div class="audit-s">$0/mo recurring forever</div>
         </div>
       </div>
       <div class="audit-foot">
         <span>Measured from unauthenticated public storefront HTML (<code class="mono">GET</code>) — verifiable in View Source or Chrome DevTools.</span>
         <a class="btn btn-sm" id="ab-cta" href="#contact">Claim Preview for This Store ↓</a>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <main>
     <!-- Hero -->
-    <section class="hero" id="top">
-      <div>
-        <div class="pill mono" style="display:inline-block;margin-bottom:14px;">For Shopify DTC Brands Paying $59–$199/mo for Page Builders &amp; Upsell Apps</div>
-        <h1 class="serif">Replace heavy Replo, PageFly &amp; Rebuy blocks with native OS 2.0 <span class="mono" style="font-size:0.74em;color:var(--brand);">.liquid</span></h1>
-        <p class="lead">
-          Keep your layout and edit every headline, product list, image, and color inside Shopify's native Theme Customizer — without monthly app rent or 300KB+ of third-party scripts on mobile.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn" id="hero-cta" href="#pricing">See Intro Pilot Rates ($59–$199)</a>
-          <a class="btn btn-outline" href="#showcase">Inspect Full .liquid Code →</a>
-        </div>
-        <div class="hero-proof mono">
-          <span>• Pay $0 upfront (preview first)</span>
-          <span>• Duplicate-theme safe (0 passwords)</span>
-          <span>• Delivered in 48h async</span>
-        </div>
-      </div>
-
-      <!-- Interactive ROI Calculator -->
-      <aside class="calc-card" aria-label="App savings calculator">
-        <h2>App-Rent Payback Calculator</h2>
-        <p class="sub" id="calc-sub">Tick the apps running on your store right now:</p>
-        <div class="app-list" id="calc-list">
-          <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" id="chk-replo" checked data-cost="99" data-kb="340" /> Replo</span>
-            <span class="app-opt-meta mono">$99/mo · ~340KB</span>
-          </label>
-          <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" id="chk-pagefly" data-cost="59" data-kb="280" /> PageFly / GemPages</span>
-            <span class="app-opt-meta mono">$59/mo · ~280KB</span>
-          </label>
-          <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" id="chk-rebuy" checked data-cost="99" data-kb="210" /> Rebuy / Zipify FBT</span>
-            <span class="app-opt-meta mono">$99/mo · ~210KB</span>
-          </label>
-          <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" id="chk-upsell" data-cost="39" data-kb="120" /> UpCart / AfterSell / Sticky</span>
-            <span class="app-opt-meta mono">$39/mo · ~120KB</span>
-          </label>
-        </div>
-        <div class="calc-result">
-          <div>
-            <div class="calc-lbl mono">12-Month App Burn</div>
-            <div class="calc-num mono" id="calc-year">$2,376/yr</div>
+    <section class="band band-hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">NATIVE SHOPIFY OS 2.0 · 48H ASYNC</p>
+          <h1>Replace heavy Replo, PageFly &amp; Rebuy blocks with native OS 2.0 <span class="mono hero-ext">.liquid</span></h1>
+          <p class="hero-lead">
+            Keep your layout and edit every headline, product list, image, and color inside Shopify's native Theme Customizer — without monthly app rent or 300 KB+ of third-party scripts on mobile.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn" id="hero-cta" href="#pricing">See Intro Pilot Rates ($59–$199)</a>
+            <a class="btn btn-outline" href="#showcase">Inspect Full .liquid Code →</a>
           </div>
-          <div>
-            <div class="calc-lbl mono">Est. Payload Trimmed</div>
-            <div class="calc-num mono" id="calc-kb">~550 KB</div>
+          <div class="hero-proof mono">
+            <span>Pay $0 upfront (preview first)</span>
+            <span>Duplicate-theme safe (0 passwords)</span>
+            <span>Delivered in 48h async</span>
           </div>
         </div>
-      </aside>
-    </section>
 
-    <!-- Quantitative Comparison -->
-    <section class="sec">
-      <div class="sec-head">
-        <div>
-          <h2 class="serif">Why Native OS 2.0 .liquid Beats Page Builders &amp; Raw AI Snippets</h2>
-          <p>Why Shopify Sidekick, unstyled ChatGPT snippets, and page-builder exports still leave bloated scripts behind.</p>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th>Replo / PageFly / GemPages / Rebuy</th>
-              <th>LiquidTrim Native OS 2.0 .liquid</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Metric"><strong>Recurring Cost</strong></td>
-              <td data-label="Page Builders / Apps" class="col-bad mono">$59 – $199 / month ($708 – $2,388/yr)</td>
-              <td data-label="LiquidTrim Native .liquid" class="col-good mono">$0 / month forever ($59–$199 one-time)</td>
-            </tr>
-            <tr>
-              <td data-label="Metric"><strong>Source File Size &amp; LCP</strong></td>
-              <td data-label="Page Builders / Apps" class="col-bad">+260–400 KB builder JS · extra network chain</td>
-              <td data-label="LiquidTrim Native .liquid" class="col-good">5.4–9.7 KB .liquid source · fetchpriority="high"</td>
-            </tr>
-            <tr>
-              <td data-label="Metric"><strong>Editing Later</strong></td>
-              <td data-label="Page Builders / Apps">Locked inside third-party app dashboard</td>
-              <td data-label="LiquidTrim Native .liquid" class="col-good">100% native Shopify Customizer ({% schema %})</td>
-            </tr>
-            <tr>
-              <td data-label="Metric"><strong>Theme Safety</strong></td>
-              <td data-label="Page Builders / Apps">Residual CSS/JS markers left after uninstall</td>
-              <td data-label="LiquidTrim Native .liquid" class="col-good">ID-scoped (#lt-hero- / #lt-fbt-) · 0 theme leaks</td>
-            </tr>
-            <tr>
-              <td data-label="Metric"><strong>Access Required</strong></td>
-              <td data-label="Page Builders / Apps">Full app permissions + recurring billing</td>
-              <td data-label="LiquidTrim Native .liquid" class="col-good">Zero passwords · test on Duplicate Theme first</td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- Interactive ROI Calculator -->
+        <aside class="calc-panel" aria-label="App savings calculator">
+          <p class="eyebrow" style="margin-bottom:6px;">Payback Calculator</p>
+          <h2 class="calc-title">App-Rent &amp; Payload Estimator</h2>
+          <p class="calc-sub" id="calc-sub">Tick the apps running on your store right now:</p>
+          <div class="app-list" id="calc-list">
+            <label class="app-opt">
+              <span class="app-opt-left"><input type="checkbox" id="chk-replo" checked data-cost="99" data-kb="340" /> Replo</span>
+              <span class="app-opt-meta mono">$99/mo · ~340 KB</span>
+            </label>
+            <label class="app-opt">
+              <span class="app-opt-left"><input type="checkbox" id="chk-pagefly" data-cost="59" data-kb="280" /> PageFly / GemPages</span>
+              <span class="app-opt-meta mono">$59/mo · ~280 KB</span>
+            </label>
+            <label class="app-opt">
+              <span class="app-opt-left"><input type="checkbox" id="chk-rebuy" checked data-cost="99" data-kb="210" /> Rebuy / Zipify FBT</span>
+              <span class="app-opt-meta mono">$99/mo · ~210 KB</span>
+            </label>
+            <label class="app-opt">
+              <span class="app-opt-left"><input type="checkbox" id="chk-upsell" data-cost="39" data-kb="120" /> UpCart / AfterSell / Sticky</span>
+              <span class="app-opt-meta mono">$39/mo · ~120 KB</span>
+            </label>
+          </div>
+          <div class="calc-result">
+            <div>
+              <div class="calc-lbl mono">12-Month App Burn</div>
+              <div class="calc-num mono is-bloat" id="calc-year">$2,376/yr</div>
+            </div>
+            <div>
+              <div class="calc-lbl mono">Est. Payload Trimmed</div>
+              <div class="calc-num mono is-ok" id="calc-kb">~550 KB</div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Live Interactive Showcase + Full Production .liquid Inspector -->
-    <section class="sec" id="showcase">
-      <div class="sec-head">
-        <div>
-          <h2 class="serif">Inspect Actual Production OS 2.0 Sections ($0 Test)</h2>
-          <p>Switch to "Inspect .liquid" to read, copy, or test the exact unedited production files in a Duplicate Theme right now.</p>
-        </div>
-      </div>
-
-      <div class="showcase-shell">
-        <div class="tab-bar">
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab-btn is-active" data-sec="hero">1. Speed Hero (7.8 KB · 0 JS)</button>
-            <button type="button" class="tab-btn" data-sec="fbt">2. Native FBT Upsell (9.7 KB)</button>
-            <button type="button" class="tab-btn" data-sec="cmp">3. Comparison Matrix (5.4 KB · 0 JS)</button>
-          </div>
-          <div class="view-toggle">
-            <button type="button" class="tab-btn is-active" id="btn-view-live">Live Preview</button>
-            <button type="button" class="tab-btn" id="btn-view-code">Inspect Full .liquid</button>
-          </div>
+    <!-- 01 — Payload / Waterfall Breakdown -->
+    <section class="band">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">01 — PAYLOAD &amp; ARCHITECTURE</p>
+          <h2>Why native OS 2.0 .liquid beats page builders</h2>
+          <p>Why Shopify Sidekick, unstyled snippets, and third-party page builders still leave heavy runtime scripts behind.</p>
         </div>
 
-        <div class="showcase-body">
-          <!-- LIVE VIEWS -->
-          <div id="panel-live-hero">
-            <div class="prev-hero">
-              <div>
-                <div class="mono" style="font-size:11px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:0.04em;">Core Collection · Sample Customizer Preview</div>
-                <h3 class="serif">Daily essentials built to load fast on mobile</h3>
-                <p>Replaces heavy Replo or PageFly hero blocks with responsive Shopify <code>image_url</code> srcset, eager LCP priority, and zero third-party scripts.</p>
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                  <span class="btn btn-sm" style="pointer-events:none;">Shop Best Sellers</span>
-                  <span style="font-size:12px;color:var(--muted);">Free shipping over $50 · 30-day returns</span>
-                </div>
-                <div class="prev-trust">
-                  <div><strong>Small-Batch Quality</strong><br /><span style="color:var(--muted);">Checked before dispatch</span></div>
-                  <div><strong>Free Shipping $50+</strong><br /><span style="color:var(--muted);">Tracked 2–4 day delivery</span></div>
-                  <div><strong>30-Day Returns</strong><br /><span style="color:var(--muted);">Simple self-serve exchanges</span></div>
-                </div>
+        <div class="waterfall" aria-label="Payload size comparison">
+          <div class="wf-rows">
+            <div class="wf-row">
+              <div class="wf-label">
+                Replo / PageFly builder JS
+                <small>Extra runtime + network chain</small>
               </div>
-              <div class="prev-visual" aria-label="Sample hero image slot with eager LCP attributes">
-                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample storefront product display">
-                  <defs>
-                    <linearGradient id="ltBgGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#EDEAE1"/>
-                      <stop offset="100%" stop-color="#DCE6DF"/>
-                    </linearGradient>
-                  </defs>
-                  <rect width="400" height="300" fill="url(#ltBgGrad)"/>
-                  <ellipse cx="200" cy="236" rx="92" ry="12" fill="#14532D" opacity="0.12"/>
-                  <rect x="148" y="88" width="104" height="142" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-                  <rect x="172" y="64" width="56" height="24" rx="5" fill="#14532D"/>
-                  <rect x="164" y="118" width="72" height="58" rx="6" fill="#ECFDF5" stroke="#BBF7D0"/>
-                  <line x1="176" y1="138" x2="224" y2="138" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="182" y1="152" x2="218" y2="152" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="234" y="138" width="44" height="82" rx="8" fill="#14532D"/>
-                  <circle cx="256" cy="179" r="10" fill="#FAF9F6" opacity="0.22"/>
-                </svg>
-                <div class="prev-visual-tag mono">
-                  <span>Shopify image_picker</span>
-                  <span>fetchpriority="high" · srcset 480–1400w</span>
-                </div>
+              <div class="wf-track" aria-hidden="true">
+                <span class="wf-bar is-bloat" style="width: 100%;"></span>
+              </div>
+              <div class="wf-val mono is-bloat">≈ 340 KB</div>
+            </div>
+
+            <div class="wf-row">
+              <div class="wf-label">
+                Rebuy FBT widget
+                <small>Client-side recommendation script</small>
+              </div>
+              <div class="wf-track" aria-hidden="true">
+                <span class="wf-bar is-bloat-mid" style="width: 61.8%;"></span>
+              </div>
+              <div class="wf-val mono is-bloat">≈ 210 KB</div>
+            </div>
+
+            <div class="wf-row">
+              <div class="wf-label">
+                LiquidTrim native .liquid section
+                <small>Scoped HTML/CSS · 0 builder JS</small>
+              </div>
+              <div class="wf-track" aria-hidden="true">
+                <span class="wf-bar is-native" style="width: 2.3%;"></span>
+              </div>
+              <div class="wf-val mono is-ok">
+                7.8 KB
+                <span class="wf-delta">-97.7% vs builder</span>
               </div>
             </div>
           </div>
 
-          <div id="panel-live-fbt" hidden>
-            <div style="border:1px solid var(--line);border-radius:8px;padding:18px;background:#fff;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <strong style="font-size:17px;">Frequently Bought Together</strong>
-                <span class="pill mono">Replaces $99/mo Rebuy · Native routes.cart_add_url</span>
-              </div>
-              <div class="prev-fbt-grid" id="fbt-demo">
-                <label class="prev-fbt-card">
-                  <input type="checkbox" checked data-p="38" />
-                  <div><strong>Sample Item A</strong><div class="mono" style="font-size:12px;color:var(--muted);">$38.00</div></div>
-                </label>
-                <label class="prev-fbt-card">
-                  <input type="checkbox" checked data-p="24" />
-                  <div><strong>Sample Item B</strong><div class="mono" style="font-size:12px;color:var(--muted);">$24.00</div></div>
-                </label>
-                <label class="prev-fbt-card">
-                  <input type="checkbox" data-p="16" />
-                  <div><strong>Sample Add-On C</strong><div class="mono" style="font-size:12px;color:var(--muted);">$16.00</div></div>
-                </label>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
-                <div>
-                  <span class="mono" style="font-size:14px;">Bundle Total: <strong id="fbt-total">$62.00</strong></span>
-                  <div class="mono" id="fbt-sim-note" style="font-size:11.5px;color:var(--muted);margin-top:3px;">Interactive sandbox — on Shopify this POSTs to <code>routes.cart_add_url + '.js'</code></div>
-                </div>
-                <button type="button" class="btn btn-sm" id="fbt-btn">Simulate Add to Cart</button>
-              </div>
+          <div class="wf-scale" aria-hidden="true">
+            <div class="wf-scale-spacer"></div>
+            <div class="wf-ticks mono">
+              <span style="left:0">0 KB</span>
+              <span style="left:29.41%">100 KB</span>
+              <span style="left:58.82%">200 KB</span>
+              <span style="right:0">340 KB</span>
             </div>
-          </div>
-
-          <div id="panel-live-cmp" hidden>
-            <div class="table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th>Comparison Row (Editable Block)</th>
-                    <th class="col-good">Our Brand</th>
-                    <th>Standard Options</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Check"><strong>Direct Support &amp; Fast Dispatch</strong></td>
-                    <td data-label="Our Brand" class="col-good">Within 24h ✓</td>
-                    <td data-label="Standard Options">3–5 Days ✕</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Check"><strong>Zero Hidden Fillers or Markups</strong></td>
-                    <td data-label="Our Brand" class="col-good">100% Clear ✓</td>
-                    <td data-label="Standard Options">Unclear ✕</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Check"><strong>30-Day Return Guarantee</strong></td>
-                    <td data-label="Our Brand" class="col-good">Included ✓</td>
-                    <td data-label="Standard Options">Store Credit Only ✕</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- FULL PRODUCTION CODE VIEW -->
-          <div id="panel-code" hidden>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-              <span class="mono" style="font-size:12px;color:var(--muted);" id="code-filename">sections/lt-speed-hero.liquid</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn btn-outline btn-sm" id="btn-raw-file" href="https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-speed-hero.liquid" target="_blank" rel="noopener">View on GitHub</a>
-                <button type="button" class="btn btn-outline btn-sm" id="btn-download-code">Download .liquid</button>
-                <button type="button" class="btn btn-sm" id="btn-copy-code">Copy Full .liquid</button>
-              </div>
-            </div>
-            <pre class="code-box mono"><code id="code-content"></code></pre>
+            <div class="wf-scale-spacer"></div>
           </div>
         </div>
+
+        <div class="verify-list">
+          <div class="verify-row">
+            <div class="verify-key mono">Recurring Cost</div>
+            <div class="verify-val">
+              <span class="v-old mono">$59–$199/mo</span>
+              <span class="v-arrow mono">→</span>
+              <span class="v-ok mono">$0/mo</span>
+              <span class="v-new">(one-time $59–$199)</span>
+            </div>
+          </div>
+          <div class="verify-row">
+            <div class="verify-key mono">Editing Later</div>
+            <div class="verify-val">
+              <span class="v-old">Third-party app dashboard</span>
+              <span class="v-arrow mono">→</span>
+              <span class="v-new">Native Theme Customizer (<code class="mono">{% schema %}</code>)</span>
+            </div>
+          </div>
+          <div class="verify-row">
+            <div class="verify-key mono">Theme Safety</div>
+            <div class="verify-val">
+              <span class="v-old">Leftover CSS/JS after uninstall</span>
+              <span class="v-arrow mono">→</span>
+              <span class="v-new">ID-scoped <code class="mono">#lt-hero-</code> / <code class="mono">#lt-fbt-</code> (0 theme leaks)</span>
+            </div>
+          </div>
+          <div class="verify-row">
+            <div class="verify-key mono">Store Access</div>
+            <div class="verify-val">
+              <span class="v-old">Full app permissions + recurring billing</span>
+              <span class="v-arrow mono">→</span>
+              <span class="v-new">0 passwords, Duplicate Theme first</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="wf-footnote mono">Note: KB figures reflect typical live storefront builder payloads vs. the measured 5.4–9.7 KB size of the included production .liquid source files.</p>
       </div>
     </section>
 
-    <!-- Zero-Password 3-Step Protocol -->
-    <section class="sec">
-      <div class="sec-head">
-        <div>
-          <h2 class="serif">Zero-Risk, Zero-Password Handover</h2>
+    <!-- 02 — Live Interactive Showcase + Full Production .liquid Inspector -->
+    <section class="band band-surface" id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">02 — PRODUCTION SOURCE · $0 TEST</p>
+          <h2>Inspect actual OS 2.0 sections</h2>
+          <p>Switch to "Inspect Full .liquid" to read, copy, or test the exact unedited production files inside a Duplicate Theme right now.</p>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="tab-bar">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn is-active" data-sec="hero">Speed Hero <span class="tab-meta mono">7.8 KB · 0 JS</span></button>
+              <button type="button" class="tab-btn" data-sec="fbt">Native FBT <span class="tab-meta mono">9.7 KB</span></button>
+              <button type="button" class="tab-btn" data-sec="cmp">Comparison Matrix <span class="tab-meta mono">5.4 KB · 0 JS</span></button>
+            </div>
+            <div class="view-toggle">
+              <button type="button" class="seg-btn is-active" id="btn-view-live">Live Preview</button>
+              <button type="button" class="seg-btn" id="btn-view-code">Inspect Full .liquid</button>
+            </div>
+          </div>
+
+          <div class="showcase-body">
+            <!-- LIVE VIEW: HERO -->
+            <div id="panel-live-hero">
+              <div class="store-mock">
+                <div class="store-nav">
+                  <span class="store-logo">Sample Store</span>
+                  <span class="store-links">
+                    <span>Shop All</span>
+                    <span>Best Sellers</span>
+                    <span>Routine</span>
+                  </span>
+                  <span class="store-cart mono">Cart (0)</span>
+                </div>
+                <div class="prev-hero">
+                  <div>
+                    <p class="eyebrow" style="margin-bottom:10px;">Core Collection · Native OS 2.0</p>
+                    <h3>Daily essentials built to load fast on mobile</h3>
+                    <p>Replaces heavy Replo or PageFly hero blocks with responsive Shopify <code>image_url</code> srcset, eager LCP priority, and zero third-party scripts.</p>
+                    <div class="prev-hero-cta">
+                      <span class="btn btn-sm" style="pointer-events:none;">Shop Best Sellers</span>
+                      <span class="prev-hero-note">Free shipping over $50 · 30-day returns</span>
+                    </div>
+                    <div class="prev-trust">
+                      <div><strong>Small-Batch Quality</strong><span>Checked before dispatch</span></div>
+                      <div><strong>Free Shipping $50+</strong><span>Tracked 2–4 day delivery</span></div>
+                      <div><strong>30-Day Returns</strong><span>Simple self-serve exchanges</span></div>
+                    </div>
+                  </div>
+                  <div class="prev-media-col">
+                    <div class="prev-media">
+                      <img
+                        src="https://images.unsplash.com/photo-1617897903246-719242758050?w=1200&q=80&auto=format&fit=crop"
+                        alt="Minimal skincare bottles arranged on neutral backdrop"
+                        width="1200"
+                        height="900"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="prev-media-cap mono">
+                      <span>image_picker · fetchpriority="high" · srcset 480–1400w</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE VIEW: FBT -->
+            <div id="panel-live-fbt" hidden>
+              <div class="store-mock">
+                <div class="store-nav">
+                  <span class="store-logo">Sample Store</span>
+                  <span class="store-links">
+                    <span>Shop All</span>
+                    <span>Best Sellers</span>
+                    <span>Routine</span>
+                  </span>
+                  <span class="store-cart mono">Cart (0)</span>
+                </div>
+                <div class="prev-fbt-wrap">
+                  <div class="prev-fbt-head">
+                    <h3>Frequently Bought Together</h3>
+                    <span class="prev-fbt-meta mono">Replaces $99/mo Rebuy · native routes.cart_add_url</span>
+                  </div>
+                  <div class="prev-fbt-grid" id="fbt-demo">
+                    <label class="prev-fbt-card">
+                      <div class="prev-fbt-thumb">
+                        <img
+                          src="https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=600&q=80&auto=format&fit=crop"
+                          alt="Repair Serum dropper bottle"
+                          width="600"
+                          height="450"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="prev-fbt-info">
+                        <input type="checkbox" checked data-p="38" />
+                        <div>
+                          <span class="prev-fbt-name">Repair Serum</span>
+                          <div class="prev-fbt-price mono">$38.00</div>
+                        </div>
+                      </div>
+                    </label>
+                    <label class="prev-fbt-card">
+                      <div class="prev-fbt-thumb">
+                        <img
+                          src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80&auto=format&fit=crop"
+                          alt="Body Lotion bottle"
+                          width="600"
+                          height="450"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="prev-fbt-info">
+                        <input type="checkbox" checked data-p="24" />
+                        <div>
+                          <span class="prev-fbt-name">Body Lotion</span>
+                          <div class="prev-fbt-price mono">$24.00</div>
+                        </div>
+                      </div>
+                    </label>
+                    <label class="prev-fbt-card">
+                      <div class="prev-fbt-thumb">
+                        <img
+                          src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600&q=80&auto=format&fit=crop"
+                          alt="Night Cream jar"
+                          width="600"
+                          height="450"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="prev-fbt-info">
+                        <input type="checkbox" data-p="16" />
+                        <div>
+                          <span class="prev-fbt-name">Night Cream</span>
+                          <div class="prev-fbt-price mono">$16.00</div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <div class="prev-fbt-foot">
+                    <div>
+                      <div class="prev-fbt-total mono">Bundle Total: <strong id="fbt-total">$62.00</strong></div>
+                      <div class="prev-fbt-note mono" id="fbt-sim-note">Interactive sandbox — on Shopify this POSTs to <code>routes.cart_add_url + '.js'</code></div>
+                    </div>
+                    <button type="button" class="btn btn-sm" id="fbt-btn">Simulate Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE VIEW: COMPARISON -->
+            <div id="panel-live-cmp" hidden>
+              <div class="store-mock">
+                <table class="cmp-table">
+                  <thead>
+                    <tr>
+                      <th>Comparison Row (Editable Block)</th>
+                      <th class="cmp-col-us">Our Brand</th>
+                      <th>Standard Options</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Check"><strong>Direct Support &amp; Fast Dispatch</strong></td>
+                      <td data-label="Our Brand" class="cmp-col-us">Within 24h <span class="mono cmp-yes">✓</span></td>
+                      <td data-label="Standard Options">3–5 Days <span class="mono cmp-no">✕</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Check"><strong>Zero Hidden Fillers or Markups</strong></td>
+                      <td data-label="Our Brand" class="cmp-col-us">100% Clear <span class="mono cmp-yes">✓</span></td>
+                      <td data-label="Standard Options">Unclear <span class="mono cmp-no">✕</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Check"><strong>30-Day Return Guarantee</strong></td>
+                      <td data-label="Our Brand" class="cmp-col-us">Included <span class="mono cmp-yes">✓</span></td>
+                      <td data-label="Standard Options">Store Credit Only <span class="mono cmp-no">✕</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- FULL PRODUCTION CODE VIEW -->
+            <div id="panel-code" hidden>
+              <div class="code-bar">
+                <span class="code-filename mono" id="code-filename">sections/lt-speed-hero.liquid</span>
+                <div class="code-actions">
+                  <a class="btn btn-outline btn-sm" id="btn-raw-file" href="https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-speed-hero.liquid" target="_blank" rel="noopener">View on GitHub</a>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-download-code">Download .liquid</button>
+                  <button type="button" class="btn btn-sm" id="btn-copy-code">Copy Full .liquid</button>
+                </div>
+              </div>
+              <pre class="code-box mono"><code id="code-content"></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="showcase-caption mono">Sample imagery: Unsplash — not a client store.</p>
+      </div>
+    </section>
+
+    <!-- 03 — Zero-Password 3-Step Handover -->
+    <section class="band">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">03 — ZERO-PASSWORD HANDOVER</p>
+          <h2>Zero-risk, zero-password handover</h2>
           <p>Built for skeptical store owners who never hand admin logins or upfront cash to strangers with zero marketplace reviews.</p>
         </div>
-      </div>
-      <div class="steps-grid">
-        <div class="card">
-          <div>
-            <div class="step-num mono">STEP 01 · SEND PUBLIC URL ($0)</div>
+
+        <div class="steps-seq">
+          <div class="step-col">
+            <div class="step-idx mono">01</div>
+            <div class="step-tag mono">Send Public URL · $0</div>
             <h3>Point to the bloated page</h3>
             <p>Send the public URL of your Replo, PageFly, GemPages, or Rebuy section. No Shopify login, no staff invite, and no payment upfront.</p>
           </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="step-num mono">STEP 02 · 48H STAGING PREVIEW</div>
+          <div class="step-col">
+            <div class="step-idx mono">02</div>
+            <div class="step-tag mono">48h Staging Preview</div>
             <h3>Inspect live preview &amp; payload</h3>
             <p>Within 48 hours you review a live side-by-side preview plus verified before/after HTML KB and Mobile LCP comparison.</p>
           </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="step-num mono">STEP 03 · APPROVE &amp; SETTLE</div>
+          <div class="step-col">
+            <div class="step-idx mono">03</div>
+            <div class="step-tag mono">Approve &amp; Settle</div>
             <h3>Pay only after preview passes</h3>
             <p>Once approved, settle the Payoneer Invoice (Visa/MC or ACH) and receive the final <code>.liquid</code> file + 3-click Duplicate Theme guide.</p>
           </div>
         </div>
-      </div>
 
-      <div class="proof-strip">
-        <div style="flex:1 1 540px;">
-          <strong style="font-size:14.5px;">Why zero reviews on this page? Honest Intro Pilot Policy.</strong>
-          <p>Instead of inventing fake testimonials or agency logos, all 3 production sample <code>.liquid</code> files above are open to inspect and paste into a <strong>Duplicate Theme</strong> today at $0. In Shopify Admin: type the section name <em>without</em> <code>.liquid</code>, and press <code>Ctrl+A</code> / <code>Cmd+A</code> to replace Shopify's default template before pasting.</p>
-          <details style="margin-top:10px;font-size:13px;color:var(--ink);">
-            <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Show exact 3-step Duplicate Theme test instructions</summary>
-            <ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:4px;color:var(--muted);">
-              <li><strong>Duplicate:</strong> Online Store → Themes → <code>...</code> → <strong>Duplicate</strong> (live store stays untouched).</li>
-              <li><strong>Paste:</strong> On the Duplicate Theme, click <code>...</code> → <strong>Edit code</strong> → <strong>Sections</strong> → <strong>Add a new section</strong> → type <code>lt-speed-hero</code> (no <code>.liquid</code>) → <code>Ctrl+A</code> delete starter code → paste &amp; <strong>Save</strong>.</li>
-              <li><strong>Verify:</strong> Click <strong>Customize</strong> → <strong>Add section</strong> → pick <code>LT Speed Hero + Trust</code> → test controls &amp; mobile preview.</li>
-            </ol>
-          </details>
+        <div class="policy-band">
+          <div class="policy-body">
+            <h3>Why zero reviews on this page? Honest Intro Pilot Policy.</h3>
+            <p>Instead of inventing fake testimonials or agency logos, all 3 production sample <code>.liquid</code> files above are open to inspect and paste into a <strong>Duplicate Theme</strong> today at $0. In Shopify Admin: type the section name <em>without</em> <code>.liquid</code>, and press <code>Ctrl+A</code> / <code>Cmd+A</code> to replace Shopify's default template before pasting.</p>
+            <details class="policy-details">
+              <summary>Show exact 3-step Duplicate Theme test instructions</summary>
+              <ol>
+                <li><strong>Duplicate:</strong> Online Store → Themes → <code>...</code> → <strong>Duplicate</strong> (live store stays untouched).</li>
+                <li><strong>Paste:</strong> On the Duplicate Theme, click <code>...</code> → <strong>Edit code</strong> → <strong>Sections</strong> → <strong>Add a new section</strong> → type <code>lt-speed-hero</code> (no <code>.liquid</code>) → <code>Ctrl+A</code> delete starter code → paste &amp; <strong>Save</strong>.</li>
+                <li><strong>Verify:</strong> Click <strong>Customize</strong> → <strong>Add section</strong> → pick <code>LT Speed Hero + Trust</code> → test controls &amp; mobile preview.</li>
+              </ol>
+            </details>
+          </div>
+          <a class="btn btn-outline btn-sm" href="./INSTALL-3-CLICKS.html" target="_blank" rel="noopener">Open Full Install Guide →</a>
         </div>
-        <a class="btn btn-outline btn-sm" href="./INSTALL-3-CLICKS.html" target="_blank" rel="noopener">Open Full Install Guide →</a>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="sec" id="pricing">
-      <div class="sec-head">
-        <div>
-          <h2 class="serif">Simple One-Time Intro Pilot Pricing</h2>
+    <!-- 04 — Pricing -->
+    <section class="band" id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">04 — INTRO PILOT PRICING</p>
+          <h2>Simple one-time intro pilot pricing</h2>
           <p>Introductory rates for the first 5 public case-study stores. No retainers, no calls. Pay via Payoneer Invoice only after preview passes.</p>
         </div>
-      </div>
-      <div class="price-grid">
-        <div class="card" id="pkg-card-cleanup">
-          <div>
-            <div class="step-num mono">QUICK CLEANUP · 24H</div>
-            <h3>App-Leftover Cleanup</h3>
-            <div class="price-amount mono">$59</div>
-            <div class="price-meta">One-time · Remove residual code after uninstall</div>
-            <ul class="feat-list">
-              <li>Strip leftover PageFly / GemPages / Replo scripts &amp; CSS</li>
-              <li>Before/after HTML payload &amp; Mobile LCP report</li>
-              <li>Safe Duplicate Theme patch list (0 password upfront)</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-outline" data-pkg="App-Leftover Cleanup ($59)">Select $59 Cleanup</button>
-        </div>
 
-        <div class="card is-featured" id="pkg-card-pilot">
-          <div>
-            <div class="step-num mono">INTRO PILOT (5 SPOTS) · ~1 MO PAYBACK</div>
-            <h3>Single Section Replacement</h3>
-            <div class="price-amount mono">$99 <span style="font-size:16px;color:var(--muted);text-decoration:line-through;font-weight:500;">$149</span></div>
-            <div class="price-meta">One-time · 48h delivery · Pay only after preview</div>
-            <ul class="feat-list">
-              <li>1 heavy Replo / PageFly / Rebuy block → native .liquid</li>
-              <li>Full <code>{% schema %}</code> Theme Customizer editing</li>
-              <li>ID-scoped CSS (safe on Dawn / Prestige / Impulse)</li>
-              <li>14-day async tweak warranty after install</li>
-            </ul>
+        <div class="price-grid">
+          <div class="price-col" id="pkg-card-cleanup">
+            <div>
+              <div class="price-kicker mono">Quick Cleanup · 24H</div>
+              <h3>App-Leftover Cleanup</h3>
+              <div class="price-amount mono">$59</div>
+              <div class="price-meta">One-time · Remove residual code after uninstall</div>
+              <ul class="feat-list">
+                <li>Strip leftover PageFly / GemPages / Replo scripts &amp; CSS</li>
+                <li>Before/after HTML payload &amp; Mobile LCP report</li>
+                <li>Safe Duplicate Theme patch list (0 password upfront)</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" data-pkg="App-Leftover Cleanup ($59)">Select $59 Cleanup</button>
           </div>
-          <button type="button" class="btn" data-pkg="Single Section Pilot ($99)">Select $99 Pilot Spot</button>
-        </div>
 
-        <div class="card" id="pkg-card-full">
-          <div>
-            <div class="step-num mono">FULL APP EXIT · INTRO PILOT</div>
-            <h3>Landing Page / 2–3 Section Pack</h3>
-            <div class="price-amount mono">$199 <span style="font-size:16px;color:var(--muted);text-decoration:line-through;font-weight:500;">$299</span></div>
-            <div class="price-meta">One-time · 72h delivery · 14-day async tweak cover</div>
-            <ul class="feat-list">
-              <li>Up to 3 native OS 2.0 sections (Hero + FBT + Comparison)</li>
-              <li>Full mobile LCP &amp; responsive srcset tuning</li>
-              <li>Clean handover ready to cancel $59–$199/mo app</li>
-              <li>14 days of async text/layout adjustments</li>
-            </ul>
+          <div class="price-col is-featured" id="pkg-card-pilot">
+            <div>
+              <div class="price-kicker mono">Intro Pilot (5 Spots) · ~1 Mo Payback</div>
+              <h3>Single Section Replacement</h3>
+              <div class="price-amount mono">$99 <span class="price-strike">$149</span></div>
+              <div class="price-meta">One-time · 48h delivery · Pay only after preview</div>
+              <ul class="feat-list">
+                <li>1 heavy Replo / PageFly / Rebuy block → native .liquid</li>
+                <li>Full <code>{% schema %}</code> Theme Customizer editing</li>
+                <li>ID-scoped CSS (safe on Dawn / Prestige / Impulse)</li>
+                <li>14-day async tweak warranty after install</li>
+              </ul>
+            </div>
+            <button type="button" class="btn" data-pkg="Single Section Pilot ($99)">Select $99 Pilot Spot</button>
           </div>
-          <button type="button" class="btn btn-outline" data-pkg="Full Landing Page Pilot ($199)">Select $199 Full Exit</button>
+
+          <div class="price-col" id="pkg-card-full">
+            <div>
+              <div class="price-kicker mono">Full App Exit · Intro Pilot</div>
+              <h3>Landing Page / 2–3 Section Pack</h3>
+              <div class="price-amount mono">$199 <span class="price-strike">$299</span></div>
+              <div class="price-meta">One-time · 72h delivery · 14-day async tweak cover</div>
+              <ul class="feat-list">
+                <li>Up to 3 native OS 2.0 sections (Hero + FBT + Comparison)</li>
+                <li>Full mobile LCP &amp; responsive srcset tuning</li>
+                <li>Clean handover ready to cancel $59–$199/mo app</li>
+                <li>14 days of async text/layout adjustments</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" data-pkg="Full Landing Page Pilot ($199)">Select $199 Full Exit</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Async Contact Hub -->
-    <section class="contact-hub" id="contact">
-      <div>
-        <div class="pill mono" style="display:inline-block;margin-bottom:10px;">100% Async · No Calls · Reply Within 12h</div>
-        <h3 class="serif">Send your store URL for a free bloat check or preview</h3>
-        <p class="sub">Pick a scope below (or stick with a free check), enter your store URL, and send via Gmail web, your email app, or copy-paste. Pay $0 until you approve the preview.</p>
+    <!-- 05 — Async Contact Hub -->
+    <section class="band band-surface" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">05 — 100% ASYNC · NO CALLS · REPLY WITHIN 12H</p>
+          <h2>Send your store URL for a free bloat check or preview</h2>
+          <p class="sub">Pick a scope below (or stick with a free check), enter your store URL, and send via Gmail web, your email app, or copy-paste. Pay $0 until you approve the preview.</p>
 
-        <div class="field-grid">
-          <div class="field-row">
-            <div class="field">
-              <label for="req-store">Your Store Name / URL</label>
-              <input id="req-store" type="text" placeholder="e.g. vanvotz.com" />
+          <div class="field-grid">
+            <div class="field-row">
+              <div class="field">
+                <label for="req-store">Your Store Name / URL</label>
+                <input id="req-store" type="text" placeholder="e.g. vanvotz.com" />
+              </div>
+              <div class="field">
+                <label for="req-pkg">Selected Scope</label>
+                <select id="req-pkg">
+                  <option value="Free 2-Min Bloat Check ($0)">Free 2-Min Bloat Check ($0)</option>
+                  <option value="App-Leftover Cleanup ($59)">App-Leftover Cleanup ($59)</option>
+                  <option value="Single Section Pilot ($99)" selected>Single Section Pilot ($99)</option>
+                  <option value="Full Landing Page Pilot ($199)">Full Landing Page Pilot ($199)</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label for="req-pkg">Selected Scope</label>
-              <select id="req-pkg">
-                <option value="Free 2-Min Bloat Check ($0)">Free 2-Min Bloat Check ($0)</option>
-                <option value="App-Leftover Cleanup ($59)">App-Leftover Cleanup ($59)</option>
-                <option value="Single Section Pilot ($99)" selected>Single Section Pilot ($99)</option>
-                <option value="Full Landing Page Pilot ($199)">Full Landing Page Pilot ($199)</option>
-              </select>
+              <label for="req-apps">App or Page URL to Replace (Optional)</label>
+              <input id="req-apps" type="text" placeholder="e.g. PageFly leftovers / Replo landing page / Rebuy FBT" />
             </div>
           </div>
-          <div class="field">
-            <label for="req-apps">App or Page URL to Replace (Optional)</label>
-            <input id="req-apps" type="text" placeholder="e.g. PageFly leftovers / Replo landing page / Rebuy FBT" />
-          </div>
         </div>
-      </div>
 
-      <div style="display:grid;gap:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="mono" style="font-size:11.5px;color:var(--muted);font-weight:600;">READY-TO-SEND MESSAGE → lucasnguyen1925@gmail.com</span>
-          <span class="copy-toast mono" id="copy-toast" hidden>Copied to clipboard ✓</span>
-        </div>
-        <pre class="msg-preview mono" id="msg-preview"></pre>
-        <div class="contact-actions">
-          <a class="btn" id="gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=lucasnguyen1925@gmail.com" target="_blank" rel="noopener">Open in Gmail (Web)</a>
-          <a class="btn btn-outline" id="mailto-btn" href="mailto:lucasnguyen1925@gmail.com">Open Email App</a>
-          <button type="button" class="btn btn-outline" id="btn-copy-msg">Copy Message + Email</button>
+        <div class="preview-box">
+          <div class="preview-head">
+            <span class="preview-label mono">READY-TO-SEND MESSAGE → lucasnguyen1925@gmail.com</span>
+            <span class="copy-toast mono" id="copy-toast" hidden>Copied to clipboard ✓</span>
+          </div>
+          <pre class="msg-preview mono" id="msg-preview"></pre>
+          <div class="contact-actions">
+            <a class="btn" id="gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=lucasnguyen1925@gmail.com" target="_blank" rel="noopener">Open in Gmail (Web)</a>
+            <a class="btn btn-outline" id="mailto-btn" href="mailto:lucasnguyen1925@gmail.com">Open Email App</a>
+            <button type="button" class="btn btn-outline" id="btn-copy-msg">Copy Message + Email</button>
+          </div>
         </div>
       </div>
     </section>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span>LiquidTrim · native Shopify OS 2.0 sections · <a href="mailto:lucasnguyen1925@gmail.com">lucasnguyen1925@gmail.com</a></span>
+      <a href="https://github.com/lucasnguyen1925/liquid-trim" target="_blank" rel="noopener">github.com/lucasnguyen1925/liquid-trim ↗</a>
+    </div>
+  </footer>
 
   <script>
     // 1. Real Production .liquid Sources (synced verbatim from sections/*.liquid)
