@@ -245,7 +245,8 @@
       border-radius: 10px;
       overflow-x: auto;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    .table-wrap { max-width: 100%; }
     th, td {
       padding: 13px 16px;
       border-bottom: 1px solid var(--line);
@@ -419,6 +420,8 @@
       .wrap { padding: 16px 14px 48px; }
       .audit-grid { grid-template-columns: 1fr; }
       .prev-trust { grid-template-columns: 1fr; }
+      .pill { white-space: normal; }
+      .cta-box .btn { width: 100%; }
     }
   </style>
 </head>
@@ -873,7 +876,7 @@
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ items: selectedVariants })
   }).then(() => window.location.href = '/cart');
-</script>
+<\/script>
 {% schema %}
 {
   "name": "LT Native Bundle FBT",
