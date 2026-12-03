@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LiquidTrim — Replace Replo, PageFly &amp; Rebuy Bloat With Native Shopify OS 2.0 .liquid</title>
-  <meta name="description" content="Cut $59-$119/mo in Shopify page-builder and upsell app bloat. Get clean, scoped OS 2.0 .liquid sections you edit natively in Shopify Customizer. 48h async delivery, zero store password needed." />
+  <meta name="description" content="Cut $59-$199/mo in Shopify page-builder and upsell app bloat. Get clean, scoped OS 2.0 .liquid sections editable inside Shopify Theme Customizer. 48h async preview, zero password required." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532D'/%3E%3Cpath d='M9 9v14h7M17 11h6M20 11v12' stroke='%23FAF9F6' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,6 +32,7 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       line-height: 1.55;
+      overflow-x: clip;
     }
     .wrap {
       max-width: 1080px;
@@ -71,6 +72,7 @@
       font-weight: 600;
       font-size: 13px;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
     .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
     .brand-tag { font-size: 12px; color: var(--muted); display: block; }
@@ -83,6 +85,7 @@
       border: 1px solid var(--line);
       border-radius: 5px;
       padding: 5px 10px;
+      max-width: 100%;
     }
 
     /* Buttons */
@@ -101,9 +104,13 @@
       font-family: inherit;
       text-decoration: none;
       cursor: pointer;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
+      transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn:hover { opacity: 0.92; }
+    .btn:focus-visible, .tab-btn:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
     .btn-outline {
       background: var(--surface);
       color: var(--ink);
@@ -124,7 +131,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -153,6 +160,18 @@
     .stat-card.is-warn .stat-v { color: var(--warn); }
     .stat-card.is-good .stat-v { color: var(--brand); }
     .stat-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .audit-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
 
     /* Hero */
     .hero {
@@ -190,11 +209,7 @@
       border-radius: 10px;
       padding: 20px;
     }
-    .calc-card h2 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 700;
-    }
+    .calc-card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
     .calc-card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
     .app-list { display: grid; gap: 8px; margin-bottom: 16px; }
     .app-opt {
@@ -214,7 +229,7 @@
       background: var(--brand-soft);
     }
     .app-opt-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-    .app-opt-meta { font-size: 12px; color: var(--muted); }
+    .app-opt-meta { font-size: 12px; color: var(--muted); text-align: right; }
     .calc-result {
       padding-top: 14px;
       border-top: 1px solid var(--line);
@@ -238,23 +253,29 @@
     .sec-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; }
     .sec-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 
-    /* Compare Table */
+    /* Compare Table (Desktop table + Mobile stacked cards, zero overflow) */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      overflow-x: auto;
+      overflow: hidden;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 520px; }
-    .table-wrap { max-width: 100%; }
-    th, td {
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th, .compare-table td {
       padding: 13px 16px;
       border-bottom: 1px solid var(--line);
       text-align: left;
       font-size: 13.5px;
+      vertical-align: top;
     }
-    th { background: var(--paper); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    tr:last-child td { border-bottom: 0; }
+    .compare-table th {
+      background: var(--paper);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .col-good { background: #F5FBF7; color: var(--brand); font-weight: 600; }
     .col-bad { color: var(--warn); }
 
@@ -292,7 +313,7 @@
       border-color: var(--brand);
       color: #FAF9F6;
     }
-    .view-toggle { display: flex; gap: 6px; }
+    .view-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
     .showcase-body { padding: 24px; }
     .code-box {
       background: #18181B;
@@ -302,7 +323,7 @@
       overflow-x: auto;
       font-size: 12px;
       line-height: 1.55;
-      max-height: 400px;
+      max-height: 440px;
       margin: 0;
     }
 
@@ -319,18 +340,33 @@
     }
     .prev-hero h3 { margin: 6px 0 10px; font-size: 26px; line-height: 1.12; }
     .prev-hero p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-    .prev-img-mock {
-      background: linear-gradient(135deg, #E8EFEA 0%, #D5E5DC 100%);
-      border: 1px solid #C6DDD0;
+    .prev-visual {
+      background: #F4F1EA;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      aspect-ratio: 4/3;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      text-align: center;
+    }
+    .prev-visual svg { width: 100%; height: 100%; display: block; }
+    .prev-visual-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 11px;
       color: var(--brand);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .prev-trust {
       display: grid;
@@ -395,33 +431,122 @@
     }
     .feat-list li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
 
-    /* Footer CTA */
-    .cta-box {
+    /* Proof & Install Safety Strip */
+    .proof-strip {
+      margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 24px;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 14px;
     }
-    .cta-box h3 { margin: 0 0 4px; font-size: 20px; }
-    .cta-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .copy-toast { font-size: 12px; color: var(--brand); font-weight: 600; margin-left: 6px; }
+    .proof-strip p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 72ch; }
+
+    /* Async Contact Hub */
+    .contact-hub {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-hub h3 { margin: 0 0 6px; font-size: 28px; line-height: 1.1; }
+    .contact-hub p.sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .field-grid { display: grid; gap: 12px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .msg-preview {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .copy-toast { font-size: 12px; color: var(--brand); font-weight: 600; }
 
     @media (max-width: 860px) {
-      .hero, .prev-hero { grid-template-columns: 1fr; }
+      .hero, .prev-hero, .contact-hub { grid-template-columns: 1fr; }
       .audit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .steps-grid, .price-grid, .prev-fbt-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 680px) {
+      .compare-table thead { display: none; }
+      .compare-table, .compare-table tbody { display: block; width: 100%; }
+      .compare-table tr {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 14px;
+        gap: 6px;
+      }
+      .compare-table tbody tr:last-child { border-bottom: 0; }
+      .compare-table td {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 8px;
+        border-bottom: 0;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .compare-table td::before {
+        content: attr(data-label);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .compare-table td[data-label="Metric"]::before,
+      .compare-table td[data-label="Check"]::before { display: none; }
+      .compare-table td[data-label="Metric"],
+      .compare-table td[data-label="Check"] { padding: 0 0 4px; font-size: 14px; }
+      .compare-table td.col-bad { background: var(--warn-soft); }
+      .compare-table td.col-good { background: var(--brand-soft); }
+    }
     @media (max-width: 560px) {
       .wrap { padding: 16px 14px 48px; }
-      .audit-grid { grid-template-columns: 1fr; }
-      .prev-trust { grid-template-columns: 1fr; }
+      .audit-grid, .field-row, .prev-trust { grid-template-columns: 1fr; }
+      .showcase-body { padding: 14px; }
+      .prev-hero { padding: 16px; }
       .pill { white-space: normal; }
-      .cta-box .btn { width: 100%; }
+      .contact-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -437,7 +562,7 @@
       </a>
       <div class="nav-actions">
         <span class="pill mono">48h Async · Zero Password Needed</span>
-        <a class="btn btn-sm" id="top-cta" href="#contact">Request Free Bloat Check</a>
+        <a class="btn btn-sm" id="top-cta" href="#contact" data-select-pkg="Free 2-Min Bloat Check ($0)">Request Free Bloat Check</a>
       </div>
     </header>
 
@@ -452,7 +577,7 @@
       </div>
       <div class="audit-grid">
         <div class="stat-card is-warn">
-          <div class="stat-k mono">Current HTML Payload</div>
+          <div class="stat-k mono">Public HTML Payload</div>
           <div class="stat-v mono" id="ab-kb">—</div>
           <div class="stat-s" id="ab-scripts">—</div>
         </div>
@@ -462,32 +587,36 @@
           <div class="stat-s" id="ab-annual">—</div>
         </div>
         <div class="stat-card is-good">
-          <div class="stat-k mono">Native .liquid Section</div>
-          <div class="stat-v mono">&lt;12 KB</div>
-          <div class="stat-s">0 third-party app scripts</div>
+          <div class="stat-k mono">Native .liquid Output</div>
+          <div class="stat-v mono">&lt;10 KB</div>
+          <div class="stat-s">0 third-party builder scripts</div>
         </div>
         <div class="stat-card is-good">
-          <div class="stat-k mono">One-Time Payback</div>
-          <div class="stat-v mono" id="ab-payback">1.5–2.5 mo</div>
+          <div class="stat-k mono" id="ab-rec-label">Recommended Scope</div>
+          <div class="stat-v mono" id="ab-payback">—</div>
           <div class="stat-s">$0/mo recurring forever</div>
         </div>
+      </div>
+      <div class="audit-foot">
+        <span>Measured from unauthenticated public storefront HTML (<code class="mono">GET</code>) — verifiable in View Source or Chrome DevTools.</span>
+        <a class="btn btn-sm" id="ab-cta" href="#contact">Claim Preview for This Store ↓</a>
       </div>
     </section>
 
     <!-- Hero -->
     <section class="hero" id="top">
       <div>
-        <div class="pill mono" style="display:inline-block;margin-bottom:14px;">For Shopify DTC Brands Paying $59–$119/mo for Page Builders &amp; Upsell Apps</div>
+        <div class="pill mono" style="display:inline-block;margin-bottom:14px;">For Shopify DTC Brands Paying $59–$199/mo for Page Builders &amp; Upsell Apps</div>
         <h1 class="serif">Replace heavy Replo, PageFly &amp; Rebuy blocks with native OS 2.0 <span class="mono" style="font-size:0.74em;color:var(--brand);">.liquid</span></h1>
         <p class="lead">
-          Keep the exact layout and edit every headline, image, and color inside Shopify's native Theme Customizer — without paying monthly app rent or shipping 300KB+ of third-party builder scripts on every mobile visit.
+          Keep your layout and edit every headline, product list, image, and color inside Shopify's native Theme Customizer — without monthly app rent or 300KB+ of third-party scripts on mobile.
         </p>
         <div class="hero-ctas">
           <a class="btn" id="hero-cta" href="#pricing">See Intro Pilot Rates ($59–$199)</a>
-          <a class="btn btn-outline" href="#showcase">Inspect Real .liquid Code →</a>
+          <a class="btn btn-outline" href="#showcase">Inspect Full .liquid Code →</a>
         </div>
         <div class="hero-proof mono">
-          <span>• Pay after preview passes</span>
+          <span>• Pay $0 upfront (preview first)</span>
           <span>• Duplicate-theme safe (0 passwords)</span>
           <span>• Delivered in 48h async</span>
         </div>
@@ -496,22 +625,22 @@
       <!-- Interactive ROI Calculator -->
       <aside class="calc-card" aria-label="App savings calculator">
         <h2>App-Rent Payback Calculator</h2>
-        <p class="sub">Tick the apps running on your store right now:</p>
+        <p class="sub" id="calc-sub">Tick the apps running on your store right now:</p>
         <div class="app-list" id="calc-list">
           <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" checked data-cost="99" data-kb="340" /> Replo</span>
+            <span class="app-opt-left"><input type="checkbox" id="chk-replo" checked data-cost="99" data-kb="340" /> Replo</span>
             <span class="app-opt-meta mono">$99/mo · ~340KB</span>
           </label>
           <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" data-cost="59" data-kb="280" /> PageFly / GemPages</span>
+            <span class="app-opt-left"><input type="checkbox" id="chk-pagefly" data-cost="59" data-kb="280" /> PageFly / GemPages</span>
             <span class="app-opt-meta mono">$59/mo · ~280KB</span>
           </label>
           <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" checked data-cost="99" data-kb="210" /> Rebuy / Zipify FBT</span>
+            <span class="app-opt-left"><input type="checkbox" id="chk-rebuy" checked data-cost="99" data-kb="210" /> Rebuy / Zipify FBT</span>
             <span class="app-opt-meta mono">$99/mo · ~210KB</span>
           </label>
           <label class="app-opt">
-            <span class="app-opt-left"><input type="checkbox" data-cost="39" data-kb="120" /> Sticky ATC / Bundle App</span>
+            <span class="app-opt-left"><input type="checkbox" id="chk-upsell" data-cost="39" data-kb="120" /> UpCart / AfterSell / Sticky</span>
             <span class="app-opt-meta mono">$39/mo · ~120KB</span>
           </label>
         </div>
@@ -532,12 +661,12 @@
     <section class="sec">
       <div class="sec-head">
         <div>
-          <h2 class="serif">Why Native OS 2.0 .liquid Beats Page Builders &amp; AI Generators</h2>
-          <p>Why Shopify Sidekick, raw ChatGPT snippets, and page-builder exports don't solve app bloat.</p>
+          <h2 class="serif">Why Native OS 2.0 .liquid Beats Page Builders &amp; Raw AI Snippets</h2>
+          <p>Why Shopify Sidekick, unstyled ChatGPT snippets, and page-builder exports still leave bloated scripts behind.</p>
         </div>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="compare-table">
           <thead>
             <tr>
               <th>Metric</th>
@@ -547,54 +676,54 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Recurring Cost</strong></td>
-              <td class="col-bad mono">$59 – $119 / month ($708 – $1,428/yr)</td>
-              <td class="col-good mono">$0 / month forever (Pilot $99–$199 one-time)</td>
+              <td data-label="Metric"><strong>Recurring Cost</strong></td>
+              <td data-label="Page Builders / Apps" class="col-bad mono">$59 – $199 / month ($708 – $2,388/yr)</td>
+              <td data-label="LiquidTrim Native .liquid" class="col-good mono">$0 / month forever ($59–$199 one-time)</td>
             </tr>
             <tr>
-              <td><strong>Payload &amp; Mobile LCP</strong></td>
-              <td class="col-bad">+260–400 KB builder JS · +0.25–0.60s LCP</td>
-              <td class="col-good">&lt;12 KB scoped CSS/HTML · fetchpriority="high"</td>
+              <td data-label="Metric"><strong>Source File Size &amp; LCP</strong></td>
+              <td data-label="Page Builders / Apps" class="col-bad">+260–400 KB builder JS · extra network chain</td>
+              <td data-label="LiquidTrim Native .liquid" class="col-good">5.4–9.7 KB .liquid source · fetchpriority="high"</td>
             </tr>
             <tr>
-              <td><strong>Editing Later</strong></td>
-              <td>Locked inside third-party app dashboard</td>
-              <td class="col-good">100% native Shopify Customizer ({% schema %})</td>
+              <td data-label="Metric"><strong>Editing Later</strong></td>
+              <td data-label="Page Builders / Apps">Locked inside third-party app dashboard</td>
+              <td data-label="LiquidTrim Native .liquid" class="col-good">100% native Shopify Customizer ({% schema %})</td>
             </tr>
             <tr>
-              <td><strong>Theme Safety</strong></td>
-              <td>Residual tracking/CSS left after uninstall</td>
-              <td class="col-good">ID-scoped (#lt-section-{{ id }}) · 0 theme leaks</td>
+              <td data-label="Metric"><strong>Theme Safety</strong></td>
+              <td data-label="Page Builders / Apps">Residual CSS/JS markers left after uninstall</td>
+              <td data-label="LiquidTrim Native .liquid" class="col-good">ID-scoped (#lt-hero- / #lt-fbt-) · 0 theme leaks</td>
             </tr>
             <tr>
-              <td><strong>Access Required</strong></td>
-              <td>Full app permissions + billing tie-in</td>
-              <td class="col-good">Zero passwords · test on Duplicate Theme first</td>
+              <td data-label="Metric"><strong>Access Required</strong></td>
+              <td data-label="Page Builders / Apps">Full app permissions + recurring billing</td>
+              <td data-label="LiquidTrim Native .liquid" class="col-good">Zero passwords · test on Duplicate Theme first</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Live Interactive Showcase + Real .liquid Inspector -->
+    <!-- Live Interactive Showcase + Full Production .liquid Inspector -->
     <section class="sec" id="showcase">
       <div class="sec-head">
         <div>
-          <h2 class="serif">Inspect Actual Production OS 2.0 Sections</h2>
-          <p>Every delivery ships as clean, self-contained .liquid with full {% schema %} blocks — preview live or read the code below.</p>
+          <h2 class="serif">Inspect Actual Production OS 2.0 Sections ($0 Test)</h2>
+          <p>Switch to "Inspect .liquid" to read, copy, or test the exact unedited production files in a Duplicate Theme right now.</p>
         </div>
       </div>
 
       <div class="showcase-shell">
         <div class="tab-bar">
           <div class="tabs" role="tablist">
-            <button type="button" class="tab-btn is-active" data-sec="hero">1. Speed Hero (5.8 KB · 0 JS)</button>
-            <button type="button" class="tab-btn" data-sec="fbt">2. Native FBT Upsell (4.9 KB)</button>
-            <button type="button" class="tab-btn" data-sec="cmp">3. Comparison Matrix (3.1 KB · 0 JS)</button>
+            <button type="button" class="tab-btn is-active" data-sec="hero">1. Speed Hero (7.8 KB · 0 JS)</button>
+            <button type="button" class="tab-btn" data-sec="fbt">2. Native FBT Upsell (9.7 KB)</button>
+            <button type="button" class="tab-btn" data-sec="cmp">3. Comparison Matrix (5.4 KB · 0 JS)</button>
           </div>
           <div class="view-toggle">
             <button type="button" class="tab-btn is-active" id="btn-view-live">Live Preview</button>
-            <button type="button" class="tab-btn" id="btn-view-code">Inspect .liquid</button>
+            <button type="button" class="tab-btn" id="btn-view-code">Inspect Full .liquid</button>
           </div>
         </div>
 
@@ -603,22 +732,41 @@
           <div id="panel-live-hero">
             <div class="prev-hero">
               <div>
-                <div class="mono" style="font-size:11.5px;font-weight:600;color:var(--brand);text-transform:uppercase;">4.9/5 from 2,400+ verified customers</div>
-                <h3 class="serif">Daily essentials built to convert faster on mobile</h3>
-                <p>Replaces heavy Replo / PageFly hero blocks with responsive Shopify image_url srcset, eager LCP priority, and zero third-party scripts.</p>
+                <div class="mono" style="font-size:11px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:0.04em;">Core Collection · Sample Customizer Preview</div>
+                <h3 class="serif">Daily essentials built to load fast on mobile</h3>
+                <p>Replaces heavy Replo or PageFly hero blocks with responsive Shopify <code>image_url</code> srcset, eager LCP priority, and zero third-party scripts.</p>
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                   <span class="btn btn-sm" style="pointer-events:none;">Shop Best Sellers</span>
-                  <span style="font-size:12px;color:var(--muted);">Free US shipping · 30-day guarantee</span>
+                  <span style="font-size:12px;color:var(--muted);">Free shipping over $50 · 30-day returns</span>
                 </div>
                 <div class="prev-trust">
-                  <div><strong>Clinically Tested</strong><br /><span style="color:var(--muted);">Third-party lab verified</span></div>
-                  <div><strong>Fast Dispatch</strong><br /><span style="color:var(--muted);">Ships within 24 hours</span></div>
-                  <div><strong>30-Day Guarantee</strong><br /><span style="color:var(--muted);">Hassle-free returns</span></div>
+                  <div><strong>Small-Batch Quality</strong><br /><span style="color:var(--muted);">Checked before dispatch</span></div>
+                  <div><strong>Free Shipping $50+</strong><br /><span style="color:var(--muted);">Tracked 2–4 day delivery</span></div>
+                  <div><strong>30-Day Returns</strong><br /><span style="color:var(--muted);">Simple self-serve exchanges</span></div>
                 </div>
               </div>
-              <div class="prev-img-mock">
-                <span class="mono" style="font-size:12px;font-weight:700;">LCP IMAGE SLOT</span>
-                <span style="font-size:12.5px;margin-top:6px;">Shopify native <code>image_url</code> + <code>fetchpriority="high"</code><br />Editable in Theme Customizer</span>
+              <div class="prev-visual" aria-label="Sample hero image slot with eager LCP attributes">
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample storefront product display">
+                  <defs>
+                    <linearGradient id="ltBgGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#EDEAE1"/>
+                      <stop offset="100%" stop-color="#DCE6DF"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="300" fill="url(#ltBgGrad)"/>
+                  <ellipse cx="200" cy="236" rx="92" ry="12" fill="#14532D" opacity="0.12"/>
+                  <rect x="148" y="88" width="104" height="142" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+                  <rect x="172" y="64" width="56" height="24" rx="5" fill="#14532D"/>
+                  <rect x="164" y="118" width="72" height="58" rx="6" fill="#ECFDF5" stroke="#BBF7D0"/>
+                  <line x1="176" y1="138" x2="224" y2="138" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="182" y1="152" x2="218" y2="152" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="234" y="138" width="44" height="82" rx="8" fill="#14532D"/>
+                  <circle cx="256" cy="179" r="10" fill="#FAF9F6" opacity="0.22"/>
+                </svg>
+                <div class="prev-visual-tag mono">
+                  <span>Shopify image_picker</span>
+                  <span>fetchpriority="high" · srcset 480–1400w</span>
+                </div>
               </div>
             </div>
           </div>
@@ -627,53 +775,72 @@
             <div style="border:1px solid var(--line);border-radius:8px;padding:18px;background:#fff;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <strong style="font-size:17px;">Frequently Bought Together</strong>
-                <span class="pill mono">Replaces $99/mo Rebuy · Calls /cart/add.js</span>
+                <span class="pill mono">Replaces $99/mo Rebuy · Native routes.cart_add_url</span>
               </div>
               <div class="prev-fbt-grid" id="fbt-demo">
                 <label class="prev-fbt-card">
                   <input type="checkbox" checked data-p="38" />
-                  <div><strong>Daily Greens Pack</strong><div class="mono" style="font-size:12px;color:var(--muted);">$38.00</div></div>
+                  <div><strong>Sample Item A</strong><div class="mono" style="font-size:12px;color:var(--muted);">$38.00</div></div>
                 </label>
                 <label class="prev-fbt-card">
                   <input type="checkbox" checked data-p="24" />
-                  <div><strong>Electrolyte Mix</strong><div class="mono" style="font-size:12px;color:var(--muted);">$24.00</div></div>
+                  <div><strong>Sample Item B</strong><div class="mono" style="font-size:12px;color:var(--muted);">$24.00</div></div>
                 </label>
                 <label class="prev-fbt-card">
                   <input type="checkbox" data-p="16" />
-                  <div><strong>Glass Shaker Bottle</strong><div class="mono" style="font-size:12px;color:var(--muted);">$16.00</div></div>
+                  <div><strong>Sample Add-On C</strong><div class="mono" style="font-size:12px;color:var(--muted);">$16.00</div></div>
                 </label>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
-                <div class="mono" style="font-size:14px;">Bundle Total: <strong id="fbt-total">$62.00</strong></div>
-                <button type="button" class="btn btn-sm" id="fbt-btn">Test Add Selected to Cart</button>
+                <div>
+                  <span class="mono" style="font-size:14px;">Bundle Total: <strong id="fbt-total">$62.00</strong></span>
+                  <div class="mono" id="fbt-sim-note" style="font-size:11.5px;color:var(--muted);margin-top:3px;">Interactive sandbox — on Shopify this POSTs to <code>routes.cart_add_url + '.js'</code></div>
+                </div>
+                <button type="button" class="btn btn-sm" id="fbt-btn">Simulate Add to Cart</button>
               </div>
             </div>
           </div>
 
           <div id="panel-live-cmp" hidden>
             <div class="table-wrap">
-              <table>
+              <table class="compare-table">
                 <thead>
                   <tr>
                     <th>Comparison Row (Editable Block)</th>
-                    <th class="col-good">Your Brand</th>
-                    <th>Standard Competitors</th>
+                    <th class="col-good">Our Brand</th>
+                    <th>Standard Options</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Third-Party Lab Tested</td><td class="col-good">Every Batch ✓</td><td>Unverified ✕</td></tr>
-                  <tr><td>Zero Synthetic Fillers</td><td class="col-good">100% Clean ✓</td><td>Added Gums ✕</td></tr>
-                  <tr><td>30-Day Money-Back Guarantee</td><td class="col-good">Included ✓</td><td>Store Credit Only ✕</td></tr>
+                  <tr>
+                    <td data-label="Check"><strong>Direct Support &amp; Fast Dispatch</strong></td>
+                    <td data-label="Our Brand" class="col-good">Within 24h ✓</td>
+                    <td data-label="Standard Options">3–5 Days ✕</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Check"><strong>Zero Hidden Fillers or Markups</strong></td>
+                    <td data-label="Our Brand" class="col-good">100% Clear ✓</td>
+                    <td data-label="Standard Options">Unclear ✕</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Check"><strong>30-Day Return Guarantee</strong></td>
+                    <td data-label="Our Brand" class="col-good">Included ✓</td>
+                    <td data-label="Standard Options">Store Credit Only ✕</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- CODE VIEW -->
+          <!-- FULL PRODUCTION CODE VIEW -->
           <div id="panel-code" hidden>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
               <span class="mono" style="font-size:12px;color:var(--muted);" id="code-filename">sections/lt-speed-hero.liquid</span>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-code">Copy Snippet</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-outline btn-sm" id="btn-raw-file" href="https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-speed-hero.liquid" target="_blank" rel="noopener">View on GitHub</a>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-download-code">Download .liquid</button>
+                <button type="button" class="btn btn-sm" id="btn-copy-code">Copy Full .liquid</button>
+              </div>
             </div>
             <pre class="code-box mono"><code id="code-content"></code></pre>
           </div>
@@ -686,31 +853,47 @@
       <div class="sec-head">
         <div>
           <h2 class="serif">Zero-Risk, Zero-Password Handover</h2>
-          <p>Built for store owners who never hand admin logins to strangers.</p>
+          <p>Built for skeptical store owners who never hand admin logins or upfront cash to strangers with zero marketplace reviews.</p>
         </div>
       </div>
       <div class="steps-grid">
         <div class="card">
           <div>
-            <div class="step-num mono">STEP 01 · SEND PUBLIC URL</div>
+            <div class="step-num mono">STEP 01 · SEND PUBLIC URL ($0)</div>
             <h3>Point to the bloated page</h3>
-            <p>Send the live URL of your Replo, PageFly, GemPages, or Rebuy section. No Shopify login or collaborator request required.</p>
+            <p>Send the public URL of your Replo, PageFly, GemPages, or Rebuy section. No Shopify login, no staff invite, and no payment upfront.</p>
           </div>
         </div>
         <div class="card">
           <div>
-            <div class="step-num mono">STEP 02 · 48H ASYNC BUILD</div>
-            <h3>Inspect live preview first</h3>
-            <p>You receive a hosted side-by-side preview plus the scoped <code>.liquid</code> file and 3-click Duplicate Theme install guide.</p>
+            <div class="step-num mono">STEP 02 · 48H STAGING PREVIEW</div>
+            <h3>Inspect live preview &amp; payload</h3>
+            <p>Within 48 hours you review a live side-by-side preview plus verified before/after HTML KB and Mobile LCP comparison.</p>
           </div>
         </div>
         <div class="card">
           <div>
-            <div class="step-num mono">STEP 03 · TEST &amp; PAY</div>
-            <h3>Pay only after it passes</h3>
-            <p>Paste into a Duplicate Theme, verify mobile PageSpeed &amp; Customizer controls, then settle via Payoneer Invoice (card or ACH).</p>
+            <div class="step-num mono">STEP 03 · APPROVE &amp; SETTLE</div>
+            <h3>Pay only after preview passes</h3>
+            <p>Once approved, settle the Payoneer Invoice (Visa/MC or ACH) and receive the final <code>.liquid</code> file + 3-click Duplicate Theme guide.</p>
           </div>
         </div>
+      </div>
+
+      <div class="proof-strip">
+        <div style="flex:1 1 540px;">
+          <strong style="font-size:14.5px;">Why zero reviews on this page? Honest Intro Pilot Policy.</strong>
+          <p>Instead of inventing fake testimonials or agency logos, all 3 production sample <code>.liquid</code> files above are open to inspect and paste into a <strong>Duplicate Theme</strong> today at $0. In Shopify Admin: type the section name <em>without</em> <code>.liquid</code>, and press <code>Ctrl+A</code> / <code>Cmd+A</code> to replace Shopify's default template before pasting.</p>
+          <details style="margin-top:10px;font-size:13px;color:var(--ink);">
+            <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Show exact 3-step Duplicate Theme test instructions</summary>
+            <ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:4px;color:var(--muted);">
+              <li><strong>Duplicate:</strong> Online Store → Themes → <code>...</code> → <strong>Duplicate</strong> (live store stays untouched).</li>
+              <li><strong>Paste:</strong> On the Duplicate Theme, click <code>...</code> → <strong>Edit code</strong> → <strong>Sections</strong> → <strong>Add a new section</strong> → type <code>lt-speed-hero</code> (no <code>.liquid</code>) → <code>Ctrl+A</code> delete starter code → paste &amp; <strong>Save</strong>.</li>
+              <li><strong>Verify:</strong> Click <strong>Customize</strong> → <strong>Add section</strong> → pick <code>LT Speed Hero + Trust</code> → test controls &amp; mobile preview.</li>
+            </ol>
+          </details>
+        </div>
+        <a class="btn btn-outline btn-sm" href="./INSTALL-3-CLICKS.html" target="_blank" rel="noopener">Open Full Install Guide →</a>
       </div>
     </section>
 
@@ -723,7 +906,7 @@
         </div>
       </div>
       <div class="price-grid">
-        <div class="card">
+        <div class="card" id="pkg-card-cleanup">
           <div>
             <div class="step-num mono">QUICK CLEANUP · 24H</div>
             <h3>App-Leftover Cleanup</h3>
@@ -731,14 +914,14 @@
             <div class="price-meta">One-time · Remove residual code after uninstall</div>
             <ul class="feat-list">
               <li>Strip leftover PageFly / GemPages / Replo scripts &amp; CSS</li>
-              <li>Before/after HTML payload &amp; Mobile LCP check</li>
-              <li>Safe Duplicate Theme verification guide</li>
+              <li>Before/after HTML payload &amp; Mobile LCP report</li>
+              <li>Safe Duplicate Theme patch list (0 password upfront)</li>
             </ul>
           </div>
-          <a class="btn btn-outline" data-pkg="App-Leftover Cleanup ($59)" href="#contact">Request Cleanup</a>
+          <button type="button" class="btn btn-outline" data-pkg="App-Leftover Cleanup ($59)">Select $59 Cleanup</button>
         </div>
 
-        <div class="card is-featured">
+        <div class="card is-featured" id="pkg-card-pilot">
           <div>
             <div class="step-num mono">INTRO PILOT (5 SPOTS) · ~1 MO PAYBACK</div>
             <h3>Single Section Replacement</h3>
@@ -747,14 +930,14 @@
             <ul class="feat-list">
               <li>1 heavy Replo / PageFly / Rebuy block → native .liquid</li>
               <li>Full <code>{% schema %}</code> Theme Customizer editing</li>
-              <li>Scoped CSS (zero conflict with Dawn/Prestige/Impulse)</li>
-              <li>3-click Duplicate Theme install guide</li>
+              <li>ID-scoped CSS (safe on Dawn / Prestige / Impulse)</li>
+              <li>14-day async tweak warranty after install</li>
             </ul>
           </div>
-          <a class="btn" data-pkg="Single Section Pilot ($99)" href="#contact">Claim $99 Pilot Spot</a>
+          <button type="button" class="btn" data-pkg="Single Section Pilot ($99)">Select $99 Pilot Spot</button>
         </div>
 
-        <div class="card">
+        <div class="card" id="pkg-card-full">
           <div>
             <div class="step-num mono">FULL APP EXIT · INTRO PILOT</div>
             <h3>Landing Page / 2–3 Section Pack</h3>
@@ -763,57 +946,116 @@
             <ul class="feat-list">
               <li>Up to 3 native OS 2.0 sections (Hero + FBT + Comparison)</li>
               <li>Full mobile LCP &amp; responsive srcset tuning</li>
-              <li>Clean handover ready to cancel $59–$119/mo app</li>
+              <li>Clean handover ready to cancel $59–$199/mo app</li>
               <li>14 days of async text/layout adjustments</li>
             </ul>
           </div>
-          <a class="btn btn-outline" data-pkg="Full Landing Page Pilot ($199)" href="#contact">Claim $199 Full Exit</a>
+          <button type="button" class="btn btn-outline" data-pkg="Full Landing Page Pilot ($199)">Select $199 Full Exit</button>
         </div>
       </div>
     </section>
 
-    <!-- Async Contact Footer -->
-    <section class="cta-box" id="contact">
+    <!-- Async Contact Hub -->
+    <section class="contact-hub" id="contact">
       <div>
-        <h3 class="serif" style="font-size:26px;">Want a free 2-minute bloat check on your store?</h3>
-        <p>Email your store URL (or reply to my note) — 100% async, no sales call, response within 12 hours.</p>
+        <div class="pill mono" style="display:inline-block;margin-bottom:10px;">100% Async · No Calls · Reply Within 12h</div>
+        <h3 class="serif">Send your store URL for a free bloat check or preview</h3>
+        <p class="sub">Pick a scope below (or stick with a free check), enter your store URL, and send via Gmail web, your email app, or copy-paste. Pay $0 until you approve the preview.</p>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <div class="field">
+              <label for="req-store">Your Store Name / URL</label>
+              <input id="req-store" type="text" placeholder="e.g. vanvotz.com" />
+            </div>
+            <div class="field">
+              <label for="req-pkg">Selected Scope</label>
+              <select id="req-pkg">
+                <option value="Free 2-Min Bloat Check ($0)">Free 2-Min Bloat Check ($0)</option>
+                <option value="App-Leftover Cleanup ($59)">App-Leftover Cleanup ($59)</option>
+                <option value="Single Section Pilot ($99)" selected>Single Section Pilot ($99)</option>
+                <option value="Full Landing Page Pilot ($199)">Full Landing Page Pilot ($199)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="req-apps">App or Page URL to Replace (Optional)</label>
+            <input id="req-apps" type="text" placeholder="e.g. PageFly leftovers / Replo landing page / Rebuy FBT" />
+          </div>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <a class="btn" id="mailto-btn" href="mailto:lucasnguyen1925@gmail.com?subject=Shopify%20.liquid%20Pilot%20Check&body=Hi%20Lucas%2C%0A%0AStore%20URL%3A%20%0AApp%20to%20replace%20(Replo%2FPageFly%2FRebuy)%3A%20%0APackage%20(%2459%20Cleanup%20%2F%20%2499%20Pilot%20Section%20%2F%20%24199%20Full%20Exit)%3A%20">Email lucasnguyen1925@gmail.com</a>
-        <button type="button" class="btn btn-outline" id="btn-copy-email">Copy Email</button>
-        <span class="copy-toast mono" id="copy-toast" hidden>Copied!</span>
+
+      <div style="display:grid;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:11.5px;color:var(--muted);font-weight:600;">READY-TO-SEND MESSAGE → lucasnguyen1925@gmail.com</span>
+          <span class="copy-toast mono" id="copy-toast" hidden>Copied to clipboard ✓</span>
+        </div>
+        <pre class="msg-preview mono" id="msg-preview"></pre>
+        <div class="contact-actions">
+          <a class="btn" id="gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=lucasnguyen1925@gmail.com" target="_blank" rel="noopener">Open in Gmail (Web)</a>
+          <a class="btn btn-outline" id="mailto-btn" href="mailto:lucasnguyen1925@gmail.com">Open Email App</a>
+          <button type="button" class="btn btn-outline" id="btn-copy-msg">Copy Message + Email</button>
+        </div>
       </div>
     </section>
   </div>
 
   <script>
-    // 1. Dynamic URL Personalization (?store=TryZeria&kb=949.6&scripts=98&apps=Replo+%2B+PageFly&cost=119)
-    const params = new URLSearchParams(window.location.search);
-    const store = (params.get('store') || '').trim();
-    if (store) {
-      const kb = (params.get('kb') || '850').trim();
-      const scripts = (params.get('scripts') || '95').trim();
-      const apps = (params.get('apps') || 'Replo / PageFly').trim();
-      const cost = Number(params.get('cost') || 99);
-      const payback = cost > 0 ? (99 / cost).toFixed(1) + '–' + (199 / cost).toFixed(1) + ' mo' : '1.0–2.0 mo';
+    // 1. Real Production .liquid Sources (synced verbatim from sections/*.liquid)
+    const SNIPPETS = {"hero": {"file": "sections/lt-speed-hero.liquid (7.8 KB source · 0 KB JS · Scoped OS 2.0)", "rawUrl": "https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-speed-hero.liquid", "filename": "lt-speed-hero.liquid", "code": "{% comment %}\n  LiquidTrim — Zero-Bloat OS 2.0 Conversion Hero + Trust Bar\n  Replaces heavy Replo / PageFly / GemPages hero blocks (~250-400KB JS/HTML)\n  with scoped HTML/CSS, zero JS, and optimal Mobile LCP (fetchpriority=\"high\").\n  Safe install: Duplicate Theme -> Sections -> Add new section (name: lt-speed-hero)\n{% endcomment %}\n\n{%- liquid\n  assign sid = section.id\n  assign bg = section.settings.bg_color\n  assign ink = section.settings.ink_color\n  assign accent = section.settings.accent_color\n  assign btn_ink = section.settings.btn_text_color | default: '#FFFFFF'\n  assign cta_href = section.settings.cta_link | default: routes.all_products_collection_url\n  assign hero_alt = section.settings.hero_image.alt | default: section.settings.heading | escape\n-%}\n\n<style>\n  #lt-hero-{{ sid }},\n  #lt-hero-{{ sid }} * {\n    box-sizing: border-box;\n  }\n  #lt-hero-{{ sid }} {\n    --lt-bg: {{ bg }};\n    --lt-ink: {{ ink }};\n    --lt-accent: {{ accent }};\n    --lt-btn-ink: {{ btn_ink }};\n    --lt-line: rgba(24, 24, 27, 0.14);\n    background: var(--lt-bg);\n    color: var(--lt-ink);\n    padding: {{ section.settings.pad_y }}px 20px;\n    font-family: inherit;\n  }\n  @supports (color: color-mix(in srgb, #000 50%, transparent)) {\n    #lt-hero-{{ sid }} {\n      --lt-line: color-mix(in srgb, {{ ink }} 14%, transparent);\n    }\n  }\n  #lt-hero-{{ sid }} .lt-wrap {\n    max-width: 1180px;\n    margin: 0 auto;\n    display: grid;\n    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);\n    gap: 40px;\n    align-items: center;\n  }\n  #lt-hero-{{ sid }} .lt-kicker {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 12px;\n    font-weight: 600;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    color: var(--lt-accent);\n    margin: 0 0 14px;\n  }\n  #lt-hero-{{ sid }} .lt-h1 {\n    margin: 0 0 16px;\n    font-size: clamp(30px, 4.2vw, 52px);\n    line-height: 1.08;\n    letter-spacing: -0.025em;\n    color: var(--lt-ink);\n  }\n  #lt-hero-{{ sid }} .lt-sub {\n    margin: 0 0 24px;\n    font-size: 16px;\n    line-height: 1.6;\n    color: var(--lt-ink);\n    opacity: 0.76;\n    max-width: 52ch;\n  }\n  #lt-hero-{{ sid }} .lt-cta-row {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 14px;\n    margin-bottom: 24px;\n  }\n  #lt-hero-{{ sid }} .lt-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    padding: 14px 26px;\n    border-radius: 6px;\n    background: var(--lt-accent);\n    color: var(--lt-btn-ink);\n    font-weight: 600;\n    font-size: 15px;\n    line-height: 1.2;\n    text-decoration: none;\n    transition: opacity 0.15s ease;\n  }\n  #lt-hero-{{ sid }} .lt-btn:hover {\n    opacity: 0.9;\n    text-decoration: none;\n  }\n  #lt-hero-{{ sid }} .lt-btn:focus-visible {\n    outline: 2px solid var(--lt-ink);\n    outline-offset: 2px;\n  }\n  #lt-hero-{{ sid }} .lt-note {\n    font-size: 13px;\n    color: var(--lt-ink);\n    opacity: 0.72;\n  }\n  #lt-hero-{{ sid }} .lt-trust {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 12px;\n    padding-top: 18px;\n    border-top: 1px solid var(--lt-line);\n  }\n  #lt-hero-{{ sid }} .lt-trust-item {\n    font-size: 12.5px;\n    line-height: 1.4;\n    color: var(--lt-ink);\n  }\n  #lt-hero-{{ sid }} .lt-trust-item strong {\n    display: block;\n    font-size: 13px;\n    margin-bottom: 2px;\n  }\n  #lt-hero-{{ sid }} .lt-trust-item span {\n    opacity: 0.76;\n  }\n  #lt-hero-{{ sid }} .lt-media {\n    border-radius: 10px;\n    overflow: hidden;\n    border: 1px solid var(--lt-line);\n    background: #f4f4f5;\n    aspect-ratio: 4 / 3;\n  }\n  #lt-hero-{{ sid }} .lt-media img,\n  #lt-hero-{{ sid }} .lt-media svg {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    display: block;\n  }\n  @media (max-width: 860px) {\n    #lt-hero-{{ sid }} .lt-wrap { grid-template-columns: 1fr; gap: 24px; }\n    #lt-hero-{{ sid }} .lt-media { order: -1; }\n    #lt-hero-{{ sid }} .lt-trust { grid-template-columns: 1fr; gap: 10px; }\n  }\n</style>\n\n<section id=\"lt-hero-{{ sid }}\" class=\"lt-speed-hero\">\n  <div class=\"lt-wrap\">\n    <div class=\"lt-copy\">\n      {%- if section.settings.kicker != blank -%}\n        <div class=\"lt-kicker\">{{ section.settings.kicker | escape }}</div>\n      {%- endif -%}\n      <h1 class=\"lt-h1\">{{ section.settings.heading | escape }}</h1>\n      {%- if section.settings.subtext != blank -%}\n        <p class=\"lt-sub\">{{ section.settings.subtext | escape }}</p>\n      {%- endif -%}\n\n      <div class=\"lt-cta-row\">\n        {%- if section.settings.cta_label != blank -%}\n          <a class=\"lt-btn\" href=\"{{ cta_href }}\">\n            {{ section.settings.cta_label | escape }}\n          </a>\n        {%- endif -%}\n        {%- if section.settings.guarantee_note != blank -%}\n          <span class=\"lt-note\">{{ section.settings.guarantee_note | escape }}</span>\n        {%- endif -%}\n      </div>\n\n      {%- if section.blocks.size > 0 -%}\n        <div class=\"lt-trust\">\n          {%- for block in section.blocks -%}\n            <div class=\"lt-trust-item\" {{ block.shopify_attributes }}>\n              <strong>{{ block.settings.title | escape }}</strong>\n              <span>{{ block.settings.caption | escape }}</span>\n            </div>\n          {%- endfor -%}\n        </div>\n      {%- endif -%}\n    </div>\n\n    <div class=\"lt-media\">\n      {%- if section.settings.hero_image != blank -%}\n        {{\n          section.settings.hero_image\n          | image_url: width: 1400\n          | image_tag:\n            widths: '480, 760, 1080, 1400',\n            sizes: '(max-width: 860px) 100vw, 48vw',\n            fetchpriority: 'high',\n            loading: 'eager',\n            alt: hero_alt\n        }}\n      {%- else -%}\n        {{ 'lifestyle-1' | placeholder_svg_tag: 'lt-placeholder' }}\n      {%- endif -%}\n    </div>\n  </div>\n</section>\n\n{% schema %}\n{\n  \"name\": \"LT Speed Hero + Trust\",\n  \"tag\": \"section\",\n  \"settings\": [\n    { \"type\": \"text\", \"id\": \"kicker\", \"label\": \"Eyebrow Text\", \"default\": \"Core Collection · Native OS 2.0\" },\n    { \"type\": \"text\", \"id\": \"heading\", \"label\": \"Headline\", \"default\": \"Daily essentials built to load fast on mobile\" },\n    { \"type\": \"textarea\", \"id\": \"subtext\", \"label\": \"Subheadline\", \"default\": \"Zero page-builder scripts, eager LCP image priority, and 100% editable inside your native Shopify Customizer.\" },\n    { \"type\": \"text\", \"id\": \"cta_label\", \"label\": \"Primary Button Label\", \"default\": \"Shop Best Sellers\" },\n    { \"type\": \"url\", \"id\": \"cta_link\", \"label\": \"Primary Button Link\" },\n    { \"type\": \"text\", \"id\": \"guarantee_note\", \"label\": \"Micro-Trust Note\", \"default\": \"Free shipping over $50 · 30-day returns\" },\n    { \"type\": \"image_picker\", \"id\": \"hero_image\", \"label\": \"Hero Image (LCP Eager)\" },\n    { \"type\": \"color\", \"id\": \"bg_color\", \"label\": \"Background Color\", \"default\": \"#FAF9F6\" },\n    { \"type\": \"color\", \"id\": \"ink_color\", \"label\": \"Text Color\", \"default\": \"#18181B\" },\n    { \"type\": \"color\", \"id\": \"accent_color\", \"label\": \"Button & Accent Color\", \"default\": \"#14532D\" },\n    { \"type\": \"color\", \"id\": \"btn_text_color\", \"label\": \"Button Text Color\", \"default\": \"#FFFFFF\" },\n    { \"type\": \"range\", \"id\": \"pad_y\", \"min\": 24, \"max\": 96, \"step\": 8, \"unit\": \"px\", \"label\": \"Vertical Padding\", \"default\": 56 }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"trust_item\",\n      \"name\": \"Trust Proof\",\n      \"limit\": 3,\n      \"settings\": [\n        { \"type\": \"text\", \"id\": \"title\", \"label\": \"Title\", \"default\": \"Fast Dispatch\" },\n        { \"type\": \"text\", \"id\": \"caption\", \"label\": \"Caption\", \"default\": \"Ships within 24 hours\" }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"LT Speed Hero + Trust\",\n      \"blocks\": [\n        { \"type\": \"trust_item\", \"settings\": { \"title\": \"Small-Batch Quality\", \"caption\": \"Checked before dispatch\" } },\n        { \"type\": \"trust_item\", \"settings\": { \"title\": \"Free Shipping $50+\", \"caption\": \"Tracked 2–4 day delivery\" } },\n        { \"type\": \"trust_item\", \"settings\": { \"title\": \"30-Day Returns\", \"caption\": \"Simple self-serve exchanges\" } }\n      ]\n    }\n  ]\n}\n{% endschema %}"}, "fbt": {"file": "sections/lt-native-fbt.liquid (9.7 KB source · ~1.7 KB Vanilla JS → routes.cart_add_url)", "rawUrl": "https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-native-fbt.liquid", "filename": "lt-native-fbt.liquid", "code": "{% comment %}\n  LiquidTrim — Native OS 2.0 Frequently Bought Together (Zero-App Upsell)\n  Replaces Rebuy / Zipify / FBT apps ($59-$99/mo + 150-300KB third-party JS)\n  Uses Shopify native routes.cart_add_url (.js) with scoped vanilla JS.\n  Safe install: Duplicate Theme -> Sections -> Add new section (name: lt-native-fbt)\n{% endcomment %}\n\n{%- liquid\n  assign sid = section.id\n  assign bg = section.settings.bg_color\n  assign card_bg = section.settings.card_bg_color | default: '#FFFFFF'\n  assign ink = section.settings.ink_color\n  assign accent = section.settings.accent_color\n  assign btn_ink = section.settings.btn_text_color | default: '#FFFFFF'\n  assign add_endpoint = routes.cart_add_url | append: '.js'\n  assign cart_dest = routes.cart_url\n-%}\n\n<style>\n  #lt-fbt-{{ sid }},\n  #lt-fbt-{{ sid }} * {\n    box-sizing: border-box;\n  }\n  #lt-fbt-{{ sid }} {\n    --lt-bg: {{ bg }};\n    --lt-card-bg: {{ card_bg }};\n    --lt-ink: {{ ink }};\n    --lt-accent: {{ accent }};\n    --lt-btn-ink: {{ btn_ink }};\n    --lt-line: rgba(24, 24, 27, 0.14);\n    --lt-accent-soft: rgba(20, 83, 45, 0.08);\n    background: var(--lt-bg);\n    color: var(--lt-ink);\n    padding: 40px 20px;\n    font-family: inherit;\n  }\n  @supports (color: color-mix(in srgb, #000 50%, transparent)) {\n    #lt-fbt-{{ sid }} {\n      --lt-line: color-mix(in srgb, {{ ink }} 14%, transparent);\n      --lt-accent-soft: color-mix(in srgb, {{ accent }} 10%, transparent);\n    }\n  }\n  #lt-fbt-{{ sid }} .lt-box {\n    max-width: 980px;\n    margin: 0 auto;\n    border: 1px solid var(--lt-line);\n    border-radius: 10px;\n    background: var(--lt-card-bg);\n    padding: 24px;\n  }\n  #lt-fbt-{{ sid }} .lt-head {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    align-items: baseline;\n    gap: 10px;\n    margin-bottom: 18px;\n  }\n  #lt-fbt-{{ sid }} .lt-head h2 {\n    margin: 0;\n    font-size: 20px;\n    line-height: 1.25;\n    color: var(--lt-ink);\n  }\n  #lt-fbt-{{ sid }} .lt-badge {\n    font-size: 12px;\n    font-weight: 600;\n    color: var(--lt-accent);\n    background: var(--lt-accent-soft);\n    padding: 4px 10px;\n    border-radius: 99px;\n  }\n  #lt-fbt-{{ sid }} .lt-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n    gap: 14px;\n    margin-bottom: 18px;\n  }\n  #lt-fbt-{{ sid }} .lt-card {\n    border: 1px solid var(--lt-line);\n    border-radius: 8px;\n    padding: 12px;\n    display: flex;\n    gap: 12px;\n    align-items: center;\n    cursor: pointer;\n    background: var(--lt-bg);\n    transition: border-color 0.15s ease, background-color 0.15s ease;\n  }\n  #lt-fbt-{{ sid }} .lt-card:has(input:checked) {\n    border-color: var(--lt-accent);\n    background: var(--lt-accent-soft);\n  }\n  #lt-fbt-{{ sid }} .lt-card input[type=\"checkbox\"] {\n    width: 18px;\n    height: 18px;\n    margin: 0;\n    flex-shrink: 0;\n    accent-color: var(--lt-accent);\n    cursor: pointer;\n  }\n  #lt-fbt-{{ sid }} .lt-card img {\n    width: 60px;\n    height: 60px;\n    object-fit: cover;\n    border-radius: 6px;\n    flex-shrink: 0;\n    display: block;\n  }\n  #lt-fbt-{{ sid }} .lt-meta { min-width: 0; flex: 1; }\n  #lt-fbt-{{ sid }} .lt-title {\n    font-size: 14px;\n    font-weight: 600;\n    line-height: 1.3;\n    margin: 0 0 4px;\n    overflow-wrap: anywhere;\n  }\n  #lt-fbt-{{ sid }} .lt-price { font-size: 13px; opacity: 0.78; }\n  #lt-fbt-{{ sid }} .lt-empty {\n    font-size: 13.5px;\n    padding: 14px;\n    border: 1px dashed var(--lt-line);\n    border-radius: 8px;\n    opacity: 0.78;\n    margin-bottom: 18px;\n  }\n  #lt-fbt-{{ sid }} .lt-foot {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    align-items: center;\n    gap: 12px;\n    padding-top: 16px;\n    border-top: 1px solid var(--lt-line);\n  }\n  #lt-fbt-{{ sid }} .lt-btn {\n    border: 0;\n    border-radius: 6px;\n    padding: 12px 22px;\n    background: var(--lt-accent);\n    color: var(--lt-btn-ink);\n    font-size: 14px;\n    font-weight: 600;\n    font-family: inherit;\n    cursor: pointer;\n    transition: opacity 0.15s ease;\n  }\n  #lt-fbt-{{ sid }} .lt-btn:hover:not([disabled]) { opacity: 0.9; }\n  #lt-fbt-{{ sid }} .lt-btn:focus-visible {\n    outline: 2px solid var(--lt-ink);\n    outline-offset: 2px;\n  }\n  #lt-fbt-{{ sid }} .lt-btn[disabled] { opacity: 0.5; cursor: not-allowed; }\n  #lt-fbt-{{ sid }} .lt-status { font-size: 13px; color: var(--lt-accent); margin-left: 8px; }\n  @media (max-width: 560px) {\n    #lt-fbt-{{ sid }} .lt-box { padding: 18px; }\n    #lt-fbt-{{ sid }} .lt-btn { width: 100%; }\n  }\n</style>\n\n{%- assign has_items = false -%}\n{%- for prod in section.settings.products -%}\n  {%- assign v = prod.selected_or_first_available_variant -%}\n  {%- if v and v.available -%}\n    {%- assign has_items = true -%}\n  {%- endif -%}\n{%- endfor -%}\n\n{%- if has_items or request.design_mode -%}\n<section id=\"lt-fbt-{{ sid }}\" class=\"lt-fbt\">\n  <div class=\"lt-box\">\n    <div class=\"lt-head\">\n      <h2>{{ section.settings.heading | escape }}</h2>\n      {%- if section.settings.badge_text != blank -%}\n        <span class=\"lt-badge\">{{ section.settings.badge_text | escape }}</span>\n      {%- endif -%}\n    </div>\n\n    {%- if has_items -%}\n      <div class=\"lt-grid\">\n        {%- for prod in section.settings.products -%}\n          {%- assign v = prod.selected_or_first_available_variant -%}\n          {%- if v and v.available -%}\n            <label class=\"lt-card\">\n              <input type=\"checkbox\" checked data-lt-vid=\"{{ v.id }}\" data-lt-price=\"{{ v.price }}\" />\n              {%- if prod.featured_image -%}\n                <img src=\"{{ prod.featured_image | image_url: width: 160 }}\" alt=\"{{ prod.title | escape }}\" loading=\"lazy\" width=\"60\" height=\"60\" />\n              {%- endif -%}\n              <div class=\"lt-meta\">\n                <p class=\"lt-title\">{{ prod.title | escape }}</p>\n                <div class=\"lt-price\">{{ v.price | money }}</div>\n              </div>\n            </label>\n          {%- endif -%}\n        {%- endfor -%}\n      </div>\n    {%- else -%}\n      <div class=\"lt-empty\">\n        Select up to 4 in-stock products in the <strong>Bundle Products</strong> setting on the sidebar to activate one-click native cart bundling.\n      </div>\n    {%- endif -%}\n\n    <div class=\"lt-foot\">\n      <div>\n        <strong>Bundle Total:</strong>\n        <span data-lt-total>{{ 0 | money }}</span>\n        <span class=\"lt-status\" data-lt-status aria-live=\"polite\"></span>\n      </div>\n      <button type=\"button\" class=\"lt-btn\" data-lt-add{% unless has_items %} disabled{% endunless %}>\n        {{ section.settings.button_label | escape }}\n      </button>\n    </div>\n  </div>\n</section>\n\n<script>\n(() => {\n  const root = document.getElementById('lt-fbt-{{ sid }}');\n  if (!root) return;\n  const boxes = () => Array.from(root.querySelectorAll('input[data-lt-vid]'));\n  const totalEl = root.querySelector('[data-lt-total]');\n  const btn = root.querySelector('[data-lt-add]');\n  const statusEl = root.querySelector('[data-lt-status]');\n  const currencyCode = {{ cart.currency.iso_code | default: shop.currency | json }} || 'USD';\n  const zeroDec = ['JPY', 'KRW', 'VND', 'CLP', 'ISK', 'UGX'].includes(currencyCode);\n\n  const fmt = (cents) => {\n    const val = zeroDec ? cents : cents / 100;\n    try {\n      return val.toLocaleString(undefined, { style: 'currency', currency: currencyCode });\n    } catch (e) {\n      return '$' + val.toFixed(zeroDec ? 0 : 2);\n    }\n  };\n\n  const sync = () => {\n    const all = boxes();\n    if (!all.length) return;\n    const picked = all.filter((b) => b.checked);\n    const cents = picked.reduce((s, b) => s + Number(b.dataset.ltPrice || 0), 0);\n    if (totalEl) totalEl.textContent = fmt(cents);\n    if (btn) btn.disabled = picked.length === 0;\n  };\n\n  root.addEventListener('change', sync);\n  sync();\n\n  if (btn) {\n    btn.addEventListener('click', async () => {\n      const items = boxes().filter((b) => b.checked).map((b) => ({ id: Number(b.dataset.ltVid), quantity: 1 }));\n      if (!items.length) return;\n      btn.disabled = true;\n      if (statusEl) statusEl.textContent = 'Adding to cart...';\n      try {\n        const res = await fetch({{ add_endpoint | json }}, {\n          method: 'POST',\n          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },\n          body: JSON.stringify({ items })\n        });\n        if (!res.ok) {\n          let msg = 'Could not add items. Please retry.';\n          try {\n            const err = await res.json();\n            if (err && (err.description || err.message)) msg = err.description || err.message;\n          } catch (e) {}\n          throw new Error(msg);\n        }\n        if (statusEl) statusEl.textContent = 'Added! Opening cart...';\n        window.location.href = {{ cart_dest | json }};\n      } catch (err) {\n        if (statusEl) statusEl.textContent = err.message || 'Could not add items. Please retry.';\n        btn.disabled = false;\n      }\n    });\n  }\n})();\n<\/script>\n{%- endif -%}\n\n{% schema %}\n{\n  \"name\": \"LT Native Bundle FBT\",\n  \"tag\": \"section\",\n  \"settings\": [\n    { \"type\": \"text\", \"id\": \"heading\", \"label\": \"Section Heading\", \"default\": \"Frequently Bought Together\" },\n    { \"type\": \"text\", \"id\": \"badge_text\", \"label\": \"Offer Badge\", \"default\": \"Bundle & save time at checkout\" },\n    { \"type\": \"product_list\", \"id\": \"products\", \"label\": \"Bundle Products\", \"limit\": 4 },\n    { \"type\": \"text\", \"id\": \"button_label\", \"label\": \"Add Button Label\", \"default\": \"Add Selected to Cart\" },\n    { \"type\": \"color\", \"id\": \"bg_color\", \"label\": \"Section Background\", \"default\": \"#FAF9F6\" },\n    { \"type\": \"color\", \"id\": \"card_bg_color\", \"label\": \"Box Background\", \"default\": \"#FFFFFF\" },\n    { \"type\": \"color\", \"id\": \"ink_color\", \"label\": \"Text Color\", \"default\": \"#18181B\" },\n    { \"type\": \"color\", \"id\": \"accent_color\", \"label\": \"Accent Color\", \"default\": \"#14532D\" },\n    { \"type\": \"color\", \"id\": \"btn_text_color\", \"label\": \"Button Text Color\", \"default\": \"#FFFFFF\" }\n  ],\n  \"presets\": [{ \"name\": \"LT Native Bundle FBT\" }]\n}\n{% endschema %}"}, "cmp": {"file": "sections/lt-comparison-matrix.liquid (5.4 KB source · 0 KB JS · Editable Blocks)", "rawUrl": "https://github.com/lucasnguyen1925/liquid-trim/blob/main/sections/lt-comparison-matrix.liquid", "filename": "lt-comparison-matrix.liquid", "code": "{% comment %}\n  LiquidTrim — Zero-JS OS 2.0 Us-vs-Them Comparison Matrix\n  Replaces heavy PageFly / Replo / GemPages comparison blocks with pure scoped CSS.\n  Safe install: Duplicate Theme -> Sections -> Add new section (name: lt-comparison-matrix)\n{% endcomment %}\n\n{%- liquid\n  assign sid = section.id\n  assign bg = section.settings.bg_color\n  assign card_bg = section.settings.card_bg_color | default: '#FFFFFF'\n  assign ink = section.settings.ink_color\n  assign accent = section.settings.accent_color\n-%}\n\n<style>\n  #lt-cmp-{{ sid }},\n  #lt-cmp-{{ sid }} * {\n    box-sizing: border-box;\n  }\n  #lt-cmp-{{ sid }} {\n    --lt-ink: {{ ink }};\n    --lt-accent: {{ accent }};\n    --lt-card-bg: {{ card_bg }};\n    --lt-line: rgba(24, 24, 27, 0.13);\n    --lt-us-bg: rgba(20, 83, 45, 0.06);\n    background: {{ bg }};\n    color: var(--lt-ink);\n    padding: 48px 20px;\n    font-family: inherit;\n  }\n  @supports (color: color-mix(in srgb, #000 50%, transparent)) {\n    #lt-cmp-{{ sid }} {\n      --lt-line: color-mix(in srgb, {{ ink }} 13%, transparent);\n      --lt-us-bg: color-mix(in srgb, {{ accent }} 7%, {{ card_bg }});\n    }\n  }\n  #lt-cmp-{{ sid }} .lt-inner { max-width: 860px; margin: 0 auto; }\n  #lt-cmp-{{ sid }} h2 {\n    margin: 0 0 8px;\n    font-size: clamp(24px, 3vw, 34px);\n    line-height: 1.15;\n    text-align: center;\n    color: var(--lt-ink);\n  }\n  #lt-cmp-{{ sid }} .lt-lead {\n    margin: 0 0 26px;\n    text-align: center;\n    opacity: 0.74;\n    font-size: 15px;\n  }\n  #lt-cmp-{{ sid }} .lt-table-wrap {\n    width: 100%;\n    overflow-x: auto;\n    -webkit-overflow-scrolling: touch;\n    background: var(--lt-card-bg);\n    border: 1px solid var(--lt-line);\n    border-radius: 10px;\n  }\n  #lt-cmp-{{ sid }} table {\n    width: 100%;\n    border-collapse: collapse;\n    margin: 0;\n  }\n  #lt-cmp-{{ sid }} th,\n  #lt-cmp-{{ sid }} td {\n    padding: 14px 16px;\n    border-bottom: 1px solid var(--lt-line);\n    text-align: left;\n    font-size: 14.5px;\n    line-height: 1.4;\n  }\n  #lt-cmp-{{ sid }} th:not(:first-child),\n  #lt-cmp-{{ sid }} td:not(:first-child) {\n    text-align: center;\n    width: 24%;\n    min-width: 105px;\n  }\n  #lt-cmp-{{ sid }} .lt-us {\n    background: var(--lt-us-bg);\n    font-weight: 600;\n    color: var(--lt-accent);\n  }\n  #lt-cmp-{{ sid }} tbody tr:last-child th,\n  #lt-cmp-{{ sid }} tbody tr:last-child td {\n    border-bottom: 0;\n  }\n  @media (max-width: 600px) {\n    #lt-cmp-{{ sid }} th,\n    #lt-cmp-{{ sid }} td {\n      padding: 11px 10px;\n      font-size: 13px;\n    }\n    #lt-cmp-{{ sid }} th:not(:first-child),\n    #lt-cmp-{{ sid }} td:not(:first-child) {\n      width: 28%;\n      min-width: 88px;\n    }\n  }\n</style>\n\n<section id=\"lt-cmp-{{ sid }}\" class=\"lt-comparison\">\n  <div class=\"lt-inner\">\n    <h2>{{ section.settings.heading | escape }}</h2>\n    {%- if section.settings.subtext != blank -%}\n      <p class=\"lt-lead\">{{ section.settings.subtext | escape }}</p>\n    {%- endif -%}\n    <div class=\"lt-table-wrap\">\n      <table>\n        <thead>\n          <tr>\n            <th scope=\"col\">Feature</th>\n            <th scope=\"col\" class=\"lt-us\">{{ section.settings.us_label | escape }}</th>\n            <th scope=\"col\">{{ section.settings.them_label | escape }}</th>\n          </tr>\n        </thead>\n        <tbody>\n          {%- for block in section.blocks -%}\n            <tr {{ block.shopify_attributes }}>\n              <th scope=\"row\" style=\"font-weight:500;\">{{ block.settings.feature | escape }}</th>\n              <td class=\"lt-us\">{{ block.settings.us_val | escape }}</td>\n              <td>{{ block.settings.them_val | escape }}</td>\n            </tr>\n          {%- endfor -%}\n        </tbody>\n      </table>\n    </div>\n  </div>\n</section>\n\n{% schema %}\n{\n  \"name\": \"LT Comparison Matrix\",\n  \"tag\": \"section\",\n  \"settings\": [\n    { \"type\": \"text\", \"id\": \"heading\", \"label\": \"Heading\", \"default\": \"Why Customers Switch\" },\n    { \"type\": \"text\", \"id\": \"subtext\", \"label\": \"Subheading\", \"default\": \"Clear side-by-side differences before you buy.\" },\n    { \"type\": \"text\", \"id\": \"us_label\", \"label\": \"Our Column Label\", \"default\": \"Our Brand\" },\n    { \"type\": \"text\", \"id\": \"them_label\", \"label\": \"Competitor Column Label\", \"default\": \"Standard Options\" },\n    { \"type\": \"color\", \"id\": \"bg_color\", \"label\": \"Section Background\", \"default\": \"#FAF9F6\" },\n    { \"type\": \"color\", \"id\": \"card_bg_color\", \"label\": \"Table Background\", \"default\": \"#FFFFFF\" },\n    { \"type\": \"color\", \"id\": \"ink_color\", \"label\": \"Text Color\", \"default\": \"#18181B\" },\n    { \"type\": \"color\", \"id\": \"accent_color\", \"label\": \"Highlight Color\", \"default\": \"#14532D\" }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"row\",\n      \"name\": \"Comparison Row\",\n      \"settings\": [\n        { \"type\": \"text\", \"id\": \"feature\", \"label\": \"Feature\", \"default\": \"Materials Checked Per Batch\" },\n        { \"type\": \"text\", \"id\": \"us_val\", \"label\": \"Us\", \"default\": \"Yes ✓\" },\n        { \"type\": \"text\", \"id\": \"them_val\", \"label\": \"Others\", \"default\": \"Rarely ✕\" }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"LT Comparison Matrix\",\n      \"blocks\": [\n        { \"type\": \"row\", \"settings\": { \"feature\": \"Direct Support & Fast Dispatch\", \"us_val\": \"Within 24h ✓\", \"them_val\": \"3–5 Days ✕\" } },\n        { \"type\": \"row\", \"settings\": { \"feature\": \"Zero Hidden Fillers or Markups\", \"us_val\": \"100% Clear ✓\", \"them_val\": \"Unclear ✕\" } },\n        { \"type\": \"row\", \"settings\": { \"feature\": \"30-Day Return Guarantee\", \"us_val\": \"Included ✓\", \"them_val\": \"Store Credit Only ✕\" } }\n      ]\n    }\n  ]\n}\n{% endschema %}"}};
 
-      document.getElementById('audit-banner').hidden = false;
-      document.getElementById('ab-title').textContent = store + ' — Live Bloat Snapshot';
-      document.getElementById('ab-apps').textContent = apps;
-      document.getElementById('ab-kb').textContent = kb + ' KB';
-      document.getElementById('ab-scripts').textContent = scripts + ' script tags detected in live HTML';
-      document.getElementById('ab-cost').textContent = '$' + cost + '/mo';
-      document.getElementById('ab-annual').textContent = '$' + (cost * 12).toLocaleString() + '/yr recurring app rent';
-      document.getElementById('ab-payback').textContent = payback;
+    // 2. Contact / Package State
+    const reqStore = document.getElementById('req-store');
+    const reqPkg = document.getElementById('req-pkg');
+    const reqApps = document.getElementById('req-apps');
+    const msgPreview = document.getElementById('msg-preview');
+    const mailtoBtn = document.getElementById('mailto-btn');
+    const gmailBtn = document.getElementById('gmail-btn');
+    const copyToast = document.getElementById('copy-toast');
 
-      const mailto = document.getElementById('mailto-btn');
-      const subj = encodeURIComponent(store + ' — Native OS 2.0 .liquid Preview');
-      const body = encodeURIComponent('Hi Lucas,\n\nStore: ' + store + '\nDetected apps: ' + apps + '\nInterested in: $59 Cleanup / $99 Single Section Pilot / $199 Full Exit\n');
-      mailto.href = 'mailto:lucasnguyen1925@gmail.com?subject=' + subj + '&body=' + body;
+    function syncContactLinks() {
+      const sVal = reqStore.value.trim() || '[your-store.com]';
+      const pVal = reqPkg.value;
+      const aVal = reqApps.value.trim() || '[Replo / PageFly / GemPages / Rebuy]';
+      const subject = (reqStore.value.trim() ? reqStore.value.trim() + ' — ' : '') + 'LiquidTrim (' + pVal + ')';
+      const body =
+        'Hi Lucas,\n\n' +
+        'Store URL: ' + sVal + '\n' +
+        'Package: ' + pVal + '\n' +
+        'App / Page to clean or replace: ' + aVal + '\n\n' +
+        'Please send the bloat breakdown / 48h preview plan (no admin login shared yet).';
+
+      msgPreview.textContent = 'To: lucasnguyen1925@gmail.com\nSubject: ' + subject + '\n\n' + body;
+      const qSub = encodeURIComponent(subject);
+      const qBody = encodeURIComponent(body);
+      mailtoBtn.href = 'mailto:lucasnguyen1925@gmail.com?subject=' + qSub + '&body=' + qBody;
+      gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=lucasnguyen1925@gmail.com&su=' + qSub + '&body=' + qBody;
     }
 
-    // 2. ROI Calculator
+    reqStore.addEventListener('input', syncContactLinks);
+    reqPkg.addEventListener('change', syncContactLinks);
+    reqApps.addEventListener('input', syncContactLinks);
+
+    function selectPackage(pkgName) {
+      reqPkg.value = pkgName;
+      syncContactLinks();
+    }
+
+    document.querySelectorAll('[data-pkg], [data-select-pkg]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const pkg = el.dataset.pkg || el.dataset.selectPkg;
+        if (pkg) selectPackage(pkg);
+        const target = document.getElementById('contact');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        if (!reqStore.value.trim()) setTimeout(() => reqStore.focus({ preventScroll: true }), 350);
+      });
+    });
+
+    // 3. Dynamic URL Personalization (?store=VAN+VOTZ&kb=951.1&scripts=117&apps=PageFly+(418+leftover+refs)&cost=59)
+    const params = new URLSearchParams(window.location.search);
+    const store = (params.get('store') || '').trim();
     const calcBoxes = Array.from(document.querySelectorAll('#calc-list input[type="checkbox"]'));
+
     function updateCalc() {
       let mo = 0, kb = 0;
       calcBoxes.forEach((b) => {
@@ -826,97 +1068,50 @@
       document.getElementById('calc-kb').textContent = '~' + kb.toLocaleString() + ' KB';
     }
     calcBoxes.forEach((b) => b.addEventListener('change', updateCalc));
+
+    if (store) {
+      const kb = (params.get('kb') || '850').trim();
+      const scripts = (params.get('scripts') || '95').trim();
+      const apps = (params.get('apps') || 'Replo / PageFly').trim();
+      const cost = Number(params.get('cost') || 99);
+      const isCleanup = /leftover/i.test(apps) || cost <= 59;
+      const recPkg = isCleanup ? 'App-Leftover Cleanup ($59)' : (cost >= 150 ? 'Full Landing Page Pilot ($199)' : 'Single Section Pilot ($99)');
+      const paybackText = isCleanup && cost > 0
+        ? '$59 Cleanup (' + (59 / cost).toFixed(1) + ' mo)'
+        : (cost > 0 ? (99 / cost).toFixed(1) + '–' + (199 / cost).toFixed(1) + ' mo' : '1.0–2.0 mo');
+
+      document.getElementById('audit-banner').hidden = false;
+      document.getElementById('ab-title').textContent = store + ' — Live Bloat Snapshot';
+      document.getElementById('ab-apps').textContent = apps;
+      document.getElementById('ab-kb').textContent = kb + ' KB';
+      document.getElementById('ab-scripts').textContent = scripts + ' script tags detected in live HTML';
+      document.getElementById('ab-cost').textContent = '$' + cost + '/mo';
+      document.getElementById('ab-annual').textContent = '$' + (cost * 12).toLocaleString() + '/yr recurring app rent';
+      document.getElementById('ab-rec-label').textContent = isCleanup ? 'Recommended First Step' : 'One-Time Payback';
+      document.getElementById('ab-payback').textContent = paybackText;
+
+      const abCta = document.getElementById('ab-cta');
+      abCta.textContent = 'Request ' + (isCleanup ? '$59 Cleanup' : '$99 Preview') + ' for ' + store + ' ↓';
+      abCta.dataset.selectPkg = recPkg;
+      abCta.addEventListener('click', () => selectPackage(recPkg));
+
+      // Auto-sync calculator checkboxes to match detected apps
+      const lowerApps = apps.toLowerCase();
+      document.getElementById('chk-replo').checked = lowerApps.includes('replo');
+      document.getElementById('chk-pagefly').checked = lowerApps.includes('pagefly') || lowerApps.includes('gempages');
+      document.getElementById('chk-rebuy').checked = lowerApps.includes('rebuy') || lowerApps.includes('zipify');
+      document.getElementById('chk-upsell').checked = lowerApps.includes('upcart') || lowerApps.includes('aftersell') || lowerApps.includes('sticky');
+      document.getElementById('calc-sub').textContent = 'Pre-matched to ' + store + ' (' + apps + '):';
+
+      reqStore.value = store;
+      reqApps.value = apps;
+      reqPkg.value = recPkg;
+    }
+
     updateCalc();
+    syncContactLinks();
 
-    // 3. Showcase Tabs + Real .liquid Inspector
-    const SNIPPETS = {
-      hero: {
-        file: 'sections/lt-speed-hero.liquid  (5.8 KB · 0 JS · Scoped OS 2.0)',
-        code: `{%- assign sid = section.id -%}
-<style>
-  #lt-hero-{{ sid }} { background: {{ section.settings.bg_color }}; padding: {{ section.settings.pad_y }}px 20px; }
-  #lt-hero-{{ sid }} .lt-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
-  @media (max-width: 860px) { #lt-hero-{{ sid }} .lt-wrap { grid-template-columns: 1fr; } }
-</style>
-<section id="lt-hero-{{ sid }}">
-  <div class="lt-wrap">
-    <div>
-      <h1>{{ section.settings.heading | escape }}</h1>
-      <p>{{ section.settings.subtext | escape }}</p>
-      <a class="lt-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
-    </div>
-    {{ section.settings.hero_image | image_url: width: 1400 | image_tag: widths: '480,760,1080,1400', fetchpriority: 'high', loading: 'eager' }}
-  </div>
-</section>
-{% schema %}
-{
-  "name": "LT Speed Hero + Trust",
-  "settings": [
-    { "type": "text", "id": "heading", "label": "Headline" },
-    { "type": "image_picker", "id": "hero_image", "label": "Hero Image (LCP Eager)" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FAF9F6" }
-  ],
-  "presets": [{ "name": "LT Speed Hero + Trust" }]
-}
-{% endschema %}`
-      },
-      fbt: {
-        file: 'sections/lt-native-fbt.liquid  (4.9 KB · 1.8 KB Vanilla JS → /cart/add.js)',
-        code: `{%- for prod in section.settings.products -%}
-  {%- assign v = prod.selected_or_first_available_variant -%}
-  <label class="lt-card">
-    <input type="checkbox" checked data-lt-vid="{{ v.id }}" data-lt-price="{{ v.price }}" />
-    <span>{{ prod.title | escape }} — {{ v.price | money }}</span>
-  </label>
-{%- endfor -%}
-<script>
-  // Zero third-party scripts: calls native Shopify /cart/add.js directly
-  fetch('/cart/add.js', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items: selectedVariants })
-  }).then(() => window.location.href = '/cart');
-<\/script>
-{% schema %}
-{
-  "name": "LT Native Bundle FBT",
-  "settings": [
-    { "type": "product_list", "id": "products", "label": "Bundle Products", "limit": 4 }
-  ],
-  "presets": [{ "name": "LT Native Bundle FBT" }]
-}
-{% endschema %}`
-      },
-      cmp: {
-        file: 'sections/lt-comparison-matrix.liquid  (3.1 KB · 0 JS · Editable Blocks)',
-        code: `<table>
-  <thead>
-    <tr><th>Feature</th><th class="lt-us">{{ section.settings.us_label }}</th><th>{{ section.settings.them_label }}</th></tr>
-  </thead>
-  <tbody>
-    {%- for block in section.blocks -%}
-      <tr {{ block.shopify_attributes }}>
-        <td>{{ block.settings.feature | escape }}</td>
-        <td class="lt-us">{{ block.settings.us_val | escape }}</td>
-        <td>{{ block.settings.them_val | escape }}</td>
-      </tr>
-    {%- endfor -%}
-  </tbody>
-</table>
-{% schema %}
-{
-  "name": "LT Comparison Matrix",
-  "blocks": [{ "type": "row", "name": "Row", "settings": [
-    { "type": "text", "id": "feature", "label": "Feature" },
-    { "type": "text", "id": "us_val", "label": "Us" },
-    { "type": "text", "id": "them_val", "label": "Others" }
-  ]}],
-  "presets": [{ "name": "LT Comparison Matrix" }]
-}
-{% endschema %}`
-      }
-    };
-
+    // 4. Showcase Tabs + Full .liquid Inspector
     let activeSec = 'hero';
     let viewMode = 'live';
     const secBtns = Array.from(document.querySelectorAll('.tab-btn[data-sec]'));
@@ -932,8 +1127,10 @@
         document.getElementById('panel-live-' + k).hidden = !(viewMode === 'live' && activeSec === k);
       });
       document.getElementById('panel-code').hidden = viewMode !== 'code';
-      document.getElementById('code-filename').textContent = SNIPPETS[activeSec].file;
-      document.getElementById('code-content').textContent = SNIPPETS[activeSec].code;
+      const item = SNIPPETS[activeSec];
+      document.getElementById('code-filename').textContent = item.file;
+      document.getElementById('code-content').textContent = item.code;
+      document.getElementById('btn-raw-file').href = item.rawUrl;
     }
 
     secBtns.forEach((b) => b.addEventListener('click', () => { activeSec = b.dataset.sec; renderShowcase(); }));
@@ -941,7 +1138,7 @@
     btnCode.addEventListener('click', () => { viewMode = 'code'; renderShowcase(); });
     renderShowcase();
 
-    // FBT demo interactivity
+    // FBT sandbox interactivity
     const fbtInputs = Array.from(document.querySelectorAll('#fbt-demo input[type="checkbox"]'));
     function syncFbt() {
       const sum = fbtInputs.filter((i) => i.checked).reduce((a, i) => a + Number(i.dataset.p || 0), 0);
@@ -949,21 +1146,39 @@
     }
     fbtInputs.forEach((i) => i.addEventListener('change', syncFbt));
     document.getElementById('fbt-btn').addEventListener('click', (e) => {
-      e.target.textContent = 'Added via /cart/add.js ✓';
-      setTimeout(() => { e.target.textContent = 'Test Add Selected to Cart'; }, 1800);
+      const picked = fbtInputs.filter((i) => i.checked).length;
+      document.getElementById('fbt-sim-note').textContent =
+        picked > 0
+          ? 'Simulated ' + picked + ' item(s) — on live Shopify this POSTs to routes.cart_add_url (.js) with 0 app scripts.'
+          : 'Pick at least 1 product above to test.';
+      e.target.textContent = picked > 0 ? 'Simulated ✓' : 'Select a product';
+      setTimeout(() => { e.target.textContent = 'Simulate Add to Cart'; }, 1800);
     });
 
-    // Copy snippet + Copy email
+    // Copy + Download full .liquid file
     document.getElementById('btn-copy-code').addEventListener('click', (e) => {
       navigator.clipboard.writeText(SNIPPETS[activeSec].code);
-      e.target.textContent = 'Copied ✓';
-      setTimeout(() => { e.target.textContent = 'Copy Snippet'; }, 1500);
+      e.target.textContent = 'Copied Full .liquid ✓';
+      setTimeout(() => { e.target.textContent = 'Copy Full .liquid'; }, 1500);
     });
-    document.getElementById('btn-copy-email').addEventListener('click', () => {
-      navigator.clipboard.writeText('lucasnguyen1925@gmail.com');
-      const t = document.getElementById('copy-toast');
-      t.hidden = false;
-      setTimeout(() => { t.hidden = true; }, 1800);
+    document.getElementById('btn-download-code').addEventListener('click', () => {
+      const item = SNIPPETS[activeSec];
+      const blob = new Blob([item.code + '\n'], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = item.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Copy message + email
+    document.getElementById('btn-copy-msg').addEventListener('click', () => {
+      navigator.clipboard.writeText(msgPreview.textContent);
+      copyToast.hidden = false;
+      setTimeout(() => { copyToast.hidden = true; }, 2200);
     });
   </script>
 </body>
