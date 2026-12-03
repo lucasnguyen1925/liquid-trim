@@ -1,0 +1,214 @@
+{% comment %}
+  LiquidTrim — Zero-Bloat OS 2.0 Conversion Hero + Trust Bar
+  Replaces heavy Replo / PageFly / GemPages hero blocks (~250-400KB JS/HTML)
+  with <6KB scoped HTML/CSS and optimal Mobile LCP (fetchpriority="high").
+  Safe install: Duplicate Theme -> Sections -> Add new section -> lt-speed-hero.liquid
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+  assign bg = section.settings.bg_color
+  assign ink = section.settings.ink_color
+  assign accent = section.settings.accent_color
+-%}
+
+<style>
+  #lt-hero-{{ sid }} {
+    --lt-bg: {{ bg }};
+    --lt-ink: {{ ink }};
+    --lt-muted: color-mix(in srgb, {{ ink }} 68%, transparent);
+    --lt-accent: {{ accent }};
+    --lt-line: color-mix(in srgb, {{ ink }} 12%, transparent);
+    background: var(--lt-bg);
+    color: var(--lt-ink);
+    padding: {{ section.settings.pad_y }}px 20px;
+    font-family: inherit;
+  }
+  #lt-hero-{{ sid }} .lt-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 40px;
+    align-items: center;
+  }
+  #lt-hero-{{ sid }} .lt-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lt-accent);
+    margin-bottom: 14px;
+  }
+  #lt-hero-{{ sid }} .lt-h1 {
+    margin: 0 0 16px;
+    font-size: clamp(30px, 4.2vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--lt-ink);
+  }
+  #lt-hero-{{ sid }} .lt-sub {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--lt-muted);
+    max-width: 52ch;
+  }
+  #lt-hero-{{ sid }} .lt-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  #lt-hero-{{ sid }} .lt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 6px;
+    background: var(--lt-accent);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+  #lt-hero-{{ sid }} .lt-btn:hover { opacity: 0.9; }
+  #lt-hero-{{ sid }} .lt-note {
+    font-size: 13px;
+    color: var(--lt-muted);
+  }
+  #lt-hero-{{ sid }} .lt-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--lt-line);
+  }
+  #lt-hero-{{ sid }} .lt-trust-item {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--lt-ink);
+  }
+  #lt-hero-{{ sid }} .lt-trust-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  #lt-hero-{{ sid }} .lt-media {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--lt-line);
+    background: #f4f4f5;
+    aspect-ratio: 4 / 3;
+  }
+  #lt-hero-{{ sid }} .lt-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media (max-width: 860px) {
+    #lt-hero-{{ sid }} .lt-wrap { grid-template-columns: 1fr; gap: 24px; }
+    #lt-hero-{{ sid }} .lt-media { order: -1; }
+    #lt-hero-{{ sid }} .lt-trust { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>
+
+<section id="lt-hero-{{ sid }}" class="lt-speed-hero">
+  <div class="lt-wrap">
+    <div class="lt-copy">
+      {%- if section.settings.kicker != blank -%}
+        <div class="lt-kicker">{{ section.settings.kicker | escape }}</div>
+      {%- endif -%}
+      <h1 class="lt-h1">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.subtext != blank -%}
+        <p class="lt-sub">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+
+      <div class="lt-cta-row">
+        {%- if section.settings.cta_label != blank -%}
+          <a class="lt-btn" href="{{ section.settings.cta_link | default: '/collections/all' }}">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.guarantee_note != blank -%}
+          <span class="lt-note">{{ section.settings.guarantee_note | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="lt-trust">
+          {%- for block in section.blocks -%}
+            <div class="lt-trust-item" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.title | escape }}</strong>
+              <span>{{ block.settings.caption | escape }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="lt-media">
+      {%- if section.settings.hero_image != blank -%}
+        {{
+          section.settings.hero_image
+          | image_url: width: 1400
+          | image_tag:
+            widths: '480, 760, 1080, 1400',
+            sizes: '(max-width: 860px) 100vw, 48vw',
+            fetchpriority: 'high',
+            loading: 'eager',
+            alt: section.settings.heading
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LT Speed Hero + Trust",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Eyebrow / Social Proof", "default": "4.9/5 from 2,400+ verified customers" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Daily essentials built to convert faster on mobile" },
+    { "type": "textarea", "id": "subtext", "label": "Subheadline", "default": "Zero page-builder scripts, instant LCP paint, and 100% editable inside your native Shopify Customizer." },
+    { "type": "text", "id": "cta_label", "label": "Primary Button Label", "default": "Shop Best Sellers" },
+    { "type": "url", "id": "cta_link", "label": "Primary Button Link" },
+    { "type": "text", "id": "guarantee_note", "label": "Micro-Trust Note", "default": "Free US shipping · 30-day guarantee" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero Image (LCP Eager)" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#FAF9F6" },
+    { "type": "color", "id": "ink_color", "label": "Text Color", "default": "#18181B" },
+    { "type": "color", "id": "accent_color", "label": "Button & Accent Color", "default": "#14532D" },
+    { "type": "range", "id": "pad_y", "min": 24, "max": 96, "step": 8, "unit": "px", "label": "Vertical Padding", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Proof",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Fast Dispatch" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Ships within 24 hours" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LT Speed Hero + Trust",
+      "blocks": [
+        { "type": "trust_item", "settings": { "title": "Clinically Tested", "caption": "Third-party lab verified" } },
+        { "type": "trust_item", "settings": { "title": "Free Shipping $50+", "caption": "Tracked 2–4 day delivery" } },
+        { "type": "trust_item", "settings": { "title": "30-Day Guarantee", "caption": "Hassle-free returns" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
